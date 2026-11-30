@@ -19,7 +19,7 @@ def blist(request):
     # db 접속
     conn = oracledb.connect(ora_conn)
     cursor = conn.cursor()
-    sql = '''select bno,nickname,btitle,bcontent,bgroup,bstep,bindent,bhit,bdate,a.rank
+    sql = '''select bno,a.nickname,btitle,bcontent,bgroup,bstep,bindent,bhit,bdate,a.rank
             from board_board a, board_member b
             where a.id = b.id'''
     cursor.execute(sql)

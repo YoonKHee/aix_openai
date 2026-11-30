@@ -1,6 +1,6 @@
 --1. ora_user3로 오라클 db연결 o
 --2. board모델 오라클에서 board.xlsx 파일을 import o
---3. member모델 오라클에서 member.xlsx 파일을 import
+--3. member모델 오라클에서 member.xlsx 파일을 import o
 --4. model 게시판페이지 생성 리스트를 출력하시오.
 --5. oracledb에 직접 접속후 게시글 생성 리스트를 출력하시오.
 
@@ -33,14 +33,16 @@ from board;
 
 commit;
 
-select count(*) from board;
+select * from board_board;
+select * from board_member;
 select count(*) from board_board;
 
 drop table board;
 
-select bno,nickname,btitle,bcontent,bgroup,bstep,bindent,bhit,bdate,rank
+select bno,a.nickname,btitle,bcontent,bgroup,bstep,bindent,bhit,bdate,rank
             from board_board a, board_member b
             where a.id = b.id;
+
 
 
 
