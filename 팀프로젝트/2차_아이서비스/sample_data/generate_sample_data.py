@@ -9,7 +9,7 @@
     babies.csv          예시 아기 프로필
     family_members.csv  예시 가족 (엄마, 아빠, 조부모)
     daily_logs.csv      수면·수유·기저귀 기록 (시간 예측 모델 학습용)
-    allergies.csv       예시 피검사 결과 (항목별 1~5)
+    allergies.csv       예시 피검사 결과 (항목별 class 0~6, 측정값 kU/L)
     growth_records.csv  키·몸무게 기록 (성장도표 CSV가 있을 때만)
 
 주의
@@ -42,8 +42,14 @@ PATTERNS = [
 ]
 
 ALLERGENS = ["달걀", "우유", "땅콩", "대두", "밀", "새우", "게", "고등어", "복숭아", "토마토", "메밀", "호두"]
-# 피검사 수치 분포 (대부분 1~2, 일부 3 이상). 팀 기준: 3 이상 = 반응 있음, 4 = 쇼크 위험
-GRADE_WEIGHTS = {1: 70, 2: 18, 3: 7, 4: 4, 5: 1}
+# 피검사 결과는 특이 IgE class 0~6 (12/2 팀 결정, 처음 기준 1~5에서 변경)
+# class별 측정값 구간(kU/L). 검사 기관마다 조금 다를 수 있어요.
+CLASS_RANGES = {0: (0.05, 0.35), 1: (0.35, 0.7), 2: (0.7, 3.5), 3: (3.5, 17.5),
+                4: (17.5, 50.0), 5: (50.0, 100.0), 6: (100.0, 150.0)}
+# 예시 분포: 대부분 class 0~1, 일부만 2 이상
+GRADE_WEIGHTS = {0: 60, 1: 15, 2: 12, 3: 7, 4: 4, 5: 1, 6: 1}
+# 양성 기준값 (연구에서 흔히 쓰는 class 2 이상). 서비스에서는 관리자 설정으로 바꿀 수 있게 하세요
+POSITIVE_CLASS = 2
 
 NAMES = ["하준", "서윤", "도윤", "지우", "시우", "하윤", "이준", "서아", "은우", "지안",
          "유준", "하은", "선우", "수아", "연우", "윤서", "로운", "채아", "이안", "시아"]
@@ -143,8 +149,10 @@ def make_allergies(babies, today: date):
         test_day = today - timedelta(days=random.randint(1, 60))
         for item in random.sample(ALLERGENS, k=random.randint(6, len(ALLERGENS))):
             g = random.choices(grades, weights)[0]
+            lo, hi = CLASS_RANGES[g]
             rows.append({"allergy_id": aid, "baby_id": b["baby_id"], "allergen": item, "grade": g,
-                         "reactive": int(g >= 3), "source": "피검사 결과지(예시)",
+                         "value_kul": round(random.uniform(lo, hi), 2),
+                         "reactive": int(g >= POSITIVE_CLASS), "source": "피검사 결과지(예시)",
                          "test_date": test_day.isoformat(), "is_sample": 1})
             aid += 1
     return rows

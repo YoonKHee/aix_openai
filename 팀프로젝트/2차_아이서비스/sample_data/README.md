@@ -18,7 +18,7 @@ python generate_sample_data.py
 | babies.csv | 아기 프로필 (이름, 성별, 생일) | Baby |
 | family_members.csv | 엄마·아빠·조부모, 역할과 권한 | FamilyMember |
 | daily_logs.csv | 수면·수유·기저귀 기록 | DailyLog, 시간 예측 모델 |
-| allergies.csv | 피검사 항목별 수치 1~5, 3 이상이면 reactive=1 | Allergy |
+| allergies.csv | 피검사 항목별 class 0~6과 측정값(kU/L), class 2 이상이면 reactive=1 | Allergy |
 | growth_records.csv | 개월별 키·몸무게 | GrowthRecord (성장도표가 있을 때만) |
 
 ## 가정값
