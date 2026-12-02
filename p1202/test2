@@ -1,0 +1,32 @@
+
+import os
+from dotenv import load_dotenv
+import anthropic 
+from anthropic import Anthropic
+
+load_dotenv()
+api_key = os.getenv('api_key')
+
+client = anthropic.Anthropic(api_key=api_key) 
+try:
+    # 클로드 연결
+    response = client.messages.create(
+        model='claude-haiku-5-5', # 사용할 모델
+        system='한국어로 친절하고 간결하게 답해줘요', # 지시사항 규칙
+        max_tokens=600,
+        # input = massage1
+        messages = [{'role': 'user', 'content': 'api 연결확인 환영문자를 짧게 작성해주세요'}]
+    )
+except Exception as e:
+    print(e)
+
+
+# 응답 결과 메세지
+result = response.content[0].text.strip()
+print(response)
+
+
+
+
+
+
