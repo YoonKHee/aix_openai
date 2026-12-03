@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script  src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <title>Document</title>
+    <script>
+        function fbtn(){
+            //alert('확인');
+            let file = $('#bfile')[0].files[0];
+            if(!file){alert('오류'); return;}
+            let formData = new FormData();
+            formData.append('bfile',file);
+            $('#txt').text('분석중');
+
+            $.ajax({
+                url:"{% url 'board:bopenAI' %}",
+                type:'post',
+                headers:{'X-CSRFToken':'{{ csrf_token }}'},
+                data:formData,
+                processData:false,
+                contentType:false,
+                dataType:'json',
+                success:function(data){
+                    console.log(data);
+                    $('#txt').text(data.result);
+                },//success
+                error:function(){alert('실패')}
+            })//ajax
+        }//fbtn
+    </script>
+</head>
+<body>
+    {% comment %} <h1> 게시판 </h1>
+    <div>
+        <form method="post" action="{% url 'board:bopenAI' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name='bfile'>
+        <input type="submit" value="전송">
+        </form>
+    </div>
+    <div id='txt' style="white-space: pre-wrap;">{{ result|default:'[open ai 글을 등록하면 됨.]' }}</div> {% endcomment %}
+    <h1> 게시판 </h1>
+    <div>
+        {% csrf_token %}
+        <input type="file" name='bfile' id='bfile'>              <!-- [추가] id -->
+        <input type="button" onclick='fbtn()' value="전송">       <!-- [기존] type="submit" -->
+    </div>
+    <div id='txt' style="white-space: pre-wrap;">[open ai 글을 등록하면 됨.]</div> 
+</body>
+</html>

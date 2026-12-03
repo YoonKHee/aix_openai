@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03061c"/>
+      <stop offset="0.45" stop-color="#0a1f5c"/>
+      <stop offset="1" stop-color="#16397a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2550"/>
+      <stop offset="0.5" stop-color="#061433"/>
+      <stop offset="1" stop-color="#02060f"/>
+    </linearGradient>
+    <linearGradient id="roofDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a40"/>
+      <stop offset="0.5" stop-color="#18242a"/>
+      <stop offset="1" stop-color="#0c1418"/>
+    </linearGradient>
+    <linearGradient id="roofTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f8f86"/>
+      <stop offset="0.6" stop-color="#2a5d5a"/>
+      <stop offset="1" stop-color="#173c3c"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ff2d6"/>
+      <stop offset="0.5" stop-color="#2fc4a4"/>
+      <stop offset="1" stop-color="#17705f"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a1f1c"/>
+      <stop offset="0.4" stop-color="#d9523a"/>
+      <stop offset="0.6" stop-color="#e86a48"/>
+      <stop offset="1" stop-color="#7a1f1c"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b8"/>
+      <stop offset="1" stop-color="#f2b25a"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9dcc0"/>
+      <stop offset="1" stop-color="#8f7f63"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5affd0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5affd0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurSm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="waterClip">
+      <rect x="0" y="690" width="1536" height="334"/>
+    </clipPath>
+
+    <!-- 건축물 본체 -->
+    <g id="pav">
+      <!-- 상층 누각 기둥과 난간 -->
+      <rect x="330" y="470" width="400" height="120" fill="url(#pillar)"/>
+      <rect x="320" y="455" width="420" height="20" fill="url(#teal)"/>
+      <g fill="#fff3d6" opacity="0.9">
+        <rect x="360" y="490" width="30" height="90"/>
+        <rect x="430" y="490" width="30" height="90"/>
+        <rect x="500" y="490" width="30" height="90"/>
+        <rect x="570" y="490" width="30" height="90"/>
+        <rect x="640" y="490" width="30" height="90"/>
+      </g>
+      <rect x="330" y="462" width="400" height="10" fill="#6fe3c4"/>
+      <!-- 상층 지붕 -->
+      <path d="M200 395 C 350 360 430 330 515 285 L 640 300 C 780 330 920 350 1110 395 Z" fill="url(#roofDark)"/>
+      <path d="M200 395 C 350 360 430 330 515 285" stroke="#7ad9c2" stroke-width="10" fill="none" opacity="0.8"/>
+      <path d="M215 385 L 1100 388" stroke="#5fd0b2" stroke-width="6" opacity="0.6"/>
+      <!-- 하층 본체 -->
+      <rect x="560" y="480" width="976" height="90" fill="url(#pillar)"/>
+      <g fill="url(#window)">
+        <rect x="600" y="492" width="60" height="62"/>
+        <rect x="700" y="492" width="60" height="62"/>
+        <rect x="800" y="492" width="60" height="62"/>
+        <rect x="900" y="492" width="60" height="62"/>
+        <rect x="1000" y="492" width="60" height="62"/>
+        <rect x="1100" y="492" width="60" height="62"/>
+        <rect x="1200" y="492" width="60" height="62"/>
+        <rect x="1300" y="492" width="60" height="62"/>
+        <rect x="1400" y="492" width="60" height="62"/>
+      </g>
+      <g fill="#7a1f1c">
+        <rect x="680" y="480" width="12" height="90"/>
+        <rect x="780" y="480" width="12" height="90"/>
+        <rect x="880" y="480" width="12" height="90"/>
+        <rect x="980" y="480" width="12" height="90"/>
+        <rect x="1080" y="480" width="12" height="90"/>
+        <rect x="1180" y="480" width="12" height="90"/>
+        <rect x="1280" y="480" width="12" height="90"/>
+        <rect x="1380" y="480" width="12" height="90"/>
+      </g>
+      <!-- 하층 지붕 -->
+      <path d="M560 500 L 560 430 Q 900 368 1536 378 L 1536 500 Z" fill="url(#roofTeal)"/>
+      <path d="M560 432 Q 900 370 1536 380" stroke="#8fe6cf" stroke-width="6" fill="none" opacity="0.7"/>
+      <!-- 청록 단청 띠 -->
+      <rect x="560" y="482" width="976" height="16" fill="url(#teal)"/>
+      <g fill="#ffd77a">
+        <circle cx="600" cy="490" r="3"/><circle cx="680" cy="490" r="3"/><circle cx="780" cy="490" r="3"/>
+        <circle cx="880" cy="490" r="3"/><circle cx="980" cy="490" r="3"/><circle cx="1080" cy="490" r="3"/>
+        <circle cx="1180" cy="490" r="3"/><circle cx="1280" cy="490" r="3"/><circle cx="1380" cy="490" r="3"/>
+      </g>
+      <rect x="560" y="566" width="976" height="22" fill="#1f6d63"/>
+      <!-- 석축 위 기단 -->
+      <rect x="0" y="588" width="1536" height="104" fill="url(#stone)"/>
+      <rect x="1200" y="588" width="336" height="110" fill="#d8c9a6"/>
+      <rect x="1215" y="600" width="60" height="90" fill="#fff0c8" opacity="0.85"/>
+      <rect x="1310" y="600" width="60" height="90" fill="#fff0c8" opacity="0.85"/>
+    </g>
+  </defs>
+
+  <!-- 하늘 -->
+  <rect x="0" y="0" width="1536" height="1024" fill="url(#sky)"/>
+
+  <!-- 별 -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="1.5" opacity="0.8"/>
+    <circle cx="260" cy="210" r="1.2" opacity="0.6"/>
+    <circle cx="410" cy="120" r="1.8" opacity="0.9"/>
+    <circle cx="640" cy="70" r="1.2" opacity="0.7"/>
+    <circle cx="820" cy="180" r="1.4" opacity="0.6"/>
+    <circle cx="990" cy="95" r="1.6" opacity="0.8"/>
+    <circle cx="1180" cy="230" r="1.2" opacity="0.7"/>
+    <circle cx="1350" cy="140" r="1.8" opacity="0.9"/>
+    <circle cx="1480" cy="310" r="1.2" opacity="0.6"/>
+    <circle cx="530" cy="290" r="1" opacity="0.5"/>
+    <circle cx="90" cy="330" r="1" opacity="0.5"/>
+  </g>
+
+  <!-- 원경 산 -->
+  <path d="M0 600 L0 560 Q120 500 250 540 Q360 470 480 520 L 540 560 L 0 620 Z" fill="#0a1a2e" opacity="0.9"/>
+  <path d="M1536 580 L1536 430 Q1420 420 1330 470 Q1260 440 1180 500 L1120 560 Z" fill="#0a1a2e" opacity="0.9"/>
+
+  <!-- 나무 실루엣 -->
+  <g fill="#0f2f2c">
+    <ellipse cx="260" cy="520" rx="150" ry="70"/>
+    <ellipse cx="90" cy="540" rx="110" ry="60"/>
+    <ellipse cx="600" cy="470" rx="110" ry="50"/>
+    <ellipse cx="760" cy="460" rx="90" ry="45"/>
+    <ellipse cx="1360" cy="440" rx="110" ry="50"/>
+    <ellipse cx="1470" cy="470" rx="90" ry="45"/>
+  </g>
+  <g fill="#1d4a3c" opacity="0.9">
+    <ellipse cx="700" cy="440" rx="80" ry="35"/>
+    <ellipse cx="1300" cy="420" rx="70" ry="30"/>
+  </g>
+
+  <!-- 건물 주변 빛 -->
+  <ellipse cx="800" cy="500" rx="560" ry="200" fill="url(#glow)" filter="url(#blur)" opacity="0.6"/>
+  <ellipse cx="700" cy="640" rx="500" ry="80" fill="url(#tealGlow)" filter="url(#blur)"/>
+
+  <!-- 건축물 -->
+  <use xlink:href="#pav" href="#pav"/>
+
+  <!-- 석축 조명 -->
+  <g fill="#fff6d0" filter="url(#blurSm)" opacity="0.9">
+    <circle cx="80" cy="630" r="5"/><circle cx="260" cy="650" r="5"/>
+    <circle cx="420" cy="640" r="5"/><circle cx="560" cy="650" r="5"/>
+    <circle cx="700" cy="645" r="5"/><circle cx="1000" cy="640" r="5"/>
+  </g>
+
+  <!-- 수면 -->
+  <rect x="0" y="690" width="1536" height="334" fill="url(#water)"/>
+
+  <!-- 반사 -->
+  <g clip-path="url(#waterClip)">
+    <g opacity="0.42" transform="matrix(1 0 0 -1 0 1380)" filter="url(#blurSm)">
+      <use xlink:href="#pav" href="#pav"/>
+    </g>
+    <ellipse cx="300" cy="860" rx="260" ry="90" fill="url(#tealGlow)" filter="url(#blur)" opacity="0.6"/>
+    <ellipse cx="800" cy="800" rx="520" ry="120" fill="url(#glow)" filter="url(#blur)" opacity="0.35"/>
+  </g>
+
+  <!-- 잔잔한 물결선 -->
+  <g stroke="#9fd8ff" stroke-width="2" fill="none" opacity="0.12" stroke-linecap="round">
+    <path d="M60 740 H520"/>
+    <path d="M700 770 H1100"/>
+    <path d="M200 820 H620"/>
+    <path d="M900 860 H1400"/>
+    <path d="M120 900 H460"/>
+    <path d="M600 950 H1000"/>
+  </g>
+
+  <!-- 전경 수풀 -->
+  <path d="M0 700 Q120 680 260 700 Q340 690 360 712 L 360 740 L 0 740 Z" fill="#132e27" opacity="0.9"/>
+  <path d="M0 960 Q200 930 420 960 L420 1024 L0 1024 Z" fill="#050d1a" opacity="0.85"/>
+  <path d="M1536 930 Q1350 900 1180 940 L1180 1024 L1536 1024 Z" fill="#050d1a" opacity="0.85"/>
+  <g fill="#1f4a3c" opacity="0.8">
+    <path d="M0 705 L30 650 L40 706 Z"/>
+    <path d="M1100 690 L1120 640 L1136 694 Z"/>
+  </g>
+</svg>
