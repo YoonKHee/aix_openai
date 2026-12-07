@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}장바구니{% endblock %}
+{% block content %}
+<h2>장바구니</h2>
+{% if items %}
+  <table style="width:100%; background:#fff; border-collapse:collapse;">
+    <tr><th>상품</th><th>가격</th><th>수량</th><th>합계</th><th></th></tr>
+    {% for i in items %}
+      <tr>
+        <td><a href="/shop/detail/{{ i.product.id }}/">{{ i.product.name }}</a></td>
+        <td>{{ i.product.final_price }}원</td>
+        <td>
+          <form method="post" action="/shop/cart/update/{{ i.id }}/">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ i.quantity }}" min="0" style="width:50px">
+            <button class="btn" type="submit">변경</button>
+          </form>
+        </td>
+        <td>{{ i.subtotal }}원</td>
+        <td>
+          <form method="post" action="/shop/cart/delete/{{ i.id }}/">
+            {% csrf_token %}
+            <button class="btn" type="submit">삭제</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <h3>총 {{ total }}원</h3>
+  <form method="post" action="/shop/order/">
+    {% csrf_token %}
+    <button class="btn p" type="submit">주문하기</button>
+  </form>
+{% else %}
+  <p class="muted">장바구니가 비어 있어요.</p>
+  <a class="btn p" href="/shop/shop/">쇼핑하러 가기</a>
+{% endif %}
+{% endblock %}

@@ -1,5 +1,71 @@
 {% extends 'base.html' %}
-<h1> 마이페이지 </h1>
+{% block title %}마이페이지{% endblock %}
 {% block content %}
+<h2>{{ user.username }}님의 마이페이지</h2>
 
+<!-- 내 냉장고 -->
+<section class="card" style="margin-bottom:20px;">
+  <h3>내 냉장고</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.name.label_tag }} {{ form.name }}
+    {{ form.expires_on.label_tag }} {{ form.expires_on }}
+    <button class="btn p" type="submit">추가</button>
+  </form>
+  <ul>
+    {% for item in fridge %}
+      <li>
+        {{ item.ingredient.name }}
+        {% if item.days_left is not None %}
+          {% if item.days_left < 0 %}
+            <span class="sale">유통기한 지남</span>
+          {% elif item.days_left <= 3 %}
+            <span class="sale">D-{{ item.days_left }} 곧 상해요</span>
+          {% else %}
+            <span class="muted">D-{{ item.days_left }}</span>
+          {% endif %}
+        {% endif %}
+        <form method="post" action="/mypage/fridge/delete/{{ item.id }}/" style="display:inline">
+          {% csrf_token %}
+          <button class="btn" type="submit">삭제</button>
+        </form>
+      </li>
+    {% empty %}
+      <li class="muted">냉장고가 비어 있어요. 요리추천에서 사진을 올리면 자동으로 채워져요.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<!-- 주문 내역 -->
+<section class="card" style="margin-bottom:20px;">
+  <h3>주문 내역</h3>
+  {% for o in orders %}
+    <p>
+      <b>{{ o.created_at|date:"Y.m.d" }}</b> · {{ o.total }}원 ·
+      {% for item in o.items.all %}{{ item.name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+  {% empty %}
+    <p class="muted">주문 내역이 없어요.</p>
+  {% endfor %}
+</section>
+
+<!-- 내 후기 · 내 레시피 -->
+<section class="card">
+  <h3>내가 쓴 후기</h3>
+  <ul>
+    {% for rv in my_reviews %}
+      <li>{{ rv.stars }} {{ rv.dish_title }} · {{ rv.created_at|date:"Y.m.d" }}</li>
+    {% empty %}
+      <li class="muted">아직 쓴 후기가 없어요.</li>
+    {% endfor %}
+  </ul>
+  <h3>내가 올린 레시피</h3>
+  <ul>
+    {% for m in my_recipes %}
+      <li><a href="/board/recipe/{{ m.id }}/">{{ m.title }}</a> · 좋아요 {{ m.like_n }}</li>
+    {% empty %}
+      <li class="muted">아직 올린 레시피가 없어요.</li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}

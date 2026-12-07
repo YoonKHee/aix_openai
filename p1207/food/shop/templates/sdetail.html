@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<a href="/shop/shop/?type={{ product.type }}">← 목록으로</a>
+<div class="card" style="margin-top:12px;">
+  {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" style="height:300px">{% endif %}
+  <p class="muted">{{ product.get_type_display }} · {{ product.servings }}인분{% if product.cook_time %} · 조리 {{ product.cook_time }}분{% endif %}</p>
+  <h2>{{ product.name }}</h2>
+  {% if product.sale_price %}
+    <p><del class="muted">{{ product.price }}원</del> <span class="sale">{{ product.sale_price }}원 ({{ product.discount_rate }}% 할인)</span></p>
+  {% else %}
+    <p>{{ product.price }}원</p>
+  {% endif %}
+  <p>{{ product.description|linebreaksbr }}</p>
+  <form method="post" action="/shop/cart/add/{{ product.id }}/">
+    {% csrf_token %}
+    <input type="number" name="quantity" value="1" min="1" style="width:60px">
+    <button class="btn p" type="submit">장바구니 담기</button>
+  </form>
+</div>
+{% endblock %}

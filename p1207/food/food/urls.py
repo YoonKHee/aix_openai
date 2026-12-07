@@ -26,4 +26,4 @@ urlpatterns = [
     path('mypage/', include('mypage.urls')),
     path('recipes/', include('recipes.urls')),
     path('shop/', include('shop.urls')),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)   # 업로드한 사진 보여주기
