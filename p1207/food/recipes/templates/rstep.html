@@ -1,8 +1,6 @@
 {# 요리추천 단계 표시 : {% include 'rstep.html' with step=1 %} #}
-<div class="stepper">
-  <span class="s {% if step == 1 %}on{% else %}done{% endif %}"><i>{% if step > 1 %}✓{% else %}1{% endif %}</i>사진 올리기</span>
-  <span class="ln {% if step > 1 %}on{% endif %}"></span>
-  <span class="s {% if step == 2 %}on{% elif step > 2 %}done{% endif %}"><i>{% if step > 2 %}✓{% else %}2{% endif %}</i>재료 확인</span>
-  <span class="ln {% if step > 2 %}on{% endif %}"></span>
-  <span class="s {% if step == 3 %}on{% endif %}"><i>3</i>추천 결과</span>
-</div>
+<ol class="stepper" aria-label="진행 단계" style="list-style:none; padding:0;">
+  <li class="s {% if step == 1 %}on{% else %}done{% endif %}"><i>{% if step > 1 %}✓{% else %}1{% endif %}</i>사진 올리기</li>
+  <li class="s {% if step == 2 %}on{% elif step > 2 %}done{% endif %}"><i>{% if step > 2 %}✓{% else %}2{% endif %}</i>재료 확인</li>
+  <li class="s {% if step == 3 %}on{% endif %}"><i>3</i>추천 결과</li>
+</ol>
