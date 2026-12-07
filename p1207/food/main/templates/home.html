@@ -1,89 +1,105 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}나홀로 요리{% endblock %}
 {% block content %}
 
 <!-- ② 메인 배너 -->
-<section class="card" style="padding:40px; margin-bottom:24px; background:#f7efe2;">
-  <h1>냉장고 속 재료로<br>오늘도 맛있는 요리!</h1>
-  <p class="muted">AI가 추천하는 맞춤 레시피를 만나 보세요</p>
-  <a class="btn p" href="/recipes/recipes/">냉장고 사진으로 추천받기</a>
-  <a class="btn" href="/recipes/recipes/">메뉴 직접 입력</a>
+<section class="hero">
+  <div class="txt">
+    <h1>냉장고 속 재료로<br>오늘도 맛있는 요리!</h1>
+    <p>AI가 추천하는 맞춤 레시피를 만나 보세요</p>
+    <div class="cta">
+      <a class="btn p round lg" href="/recipes/recipes/">📷 냉장고 사진으로 추천받기</a>
+      <a class="btn round lg" href="/recipes/recipes/">메뉴 직접 입력</a>
+    </div>
+  </div>
+  <div class="pic" style="background-image:url('{% static 'img/hero.png' %}')"></div>
 </section>
 
 <!-- ③ 요리 분류 -->
-<section style="margin-bottom:24px;">
-  <a class="btn" href="/recipes/recipes/">한식</a>
-  <a class="btn" href="/recipes/recipes/">일식</a>
-  <a class="btn" href="/recipes/recipes/">중식</a>
-  <a class="btn" href="/recipes/recipes/">양식</a>
-  <a class="btn" href="/recipes/recipes/">기타</a>
+<section class="cats">
+  <a class="cat" href="/recipes/recipes/"><img src="{% static 'img/ko.png' %}" alt="">한식</a>
+  <a class="cat" href="/recipes/recipes/"><img src="{% static 'img/jp.png' %}" alt="">일식</a>
+  <a class="cat" href="/recipes/recipes/"><img src="{% static 'img/cn.png' %}" alt="">중식</a>
+  <a class="cat" href="/recipes/recipes/"><img src="{% static 'img/west.png' %}" alt="">양식</a>
+  <a class="cat" href="/recipes/recipes/"><span class="dots">···</span>기타</a>
 </section>
 
 <!-- ④ 오늘의 추천 · 15분 요리 -->
-<section style="margin-bottom:24px;">
-  <h2>지금 가장 인기 있는 레시피예요!</h2>
+<section class="sec">
+  <div class="sec-h"><h2>지금 가장 인기 있는 레시피예요!</h2><a href="/recipes/recipes/">더보기 ›</a></div>
   <div class="grid">
     {% for r in today_recipes %}
       <div class="card">
-        {% if r.image %}<img src="{{ r.image.url }}" alt="{{ r.title }}">{% endif %}
+        {% if r.image %}<img src="{{ r.image.url }}" alt="{{ r.title }}">{% else %}<div class="ph">🍳</div>{% endif %}
         <h4>{{ r.title }}</h4>
-        <p class="muted">{{ r.cook_time }}분 · {{ r.get_difficulty_display }}</p>
+        <p class="muted">⏱ {{ r.cook_time }}분 · {{ r.get_difficulty_display }}</p>
       </div>
     {% empty %}
-      <p class="muted">아직 등록된 레시피가 없어요.</p>
+      <div class="card"><div class="ph">🍳</div><p class="muted">아직 등록된 레시피가 없어요. 냉장고 사진으로 첫 추천을 받아 보세요.</p></div>
     {% endfor %}
   </div>
 </section>
 
 <!-- ⑤ 할인 밀키트 -->
-<section class="card" style="margin-bottom:24px; background:#e8ecd3;">
-  <h2>지금 바로 시작하는 간편한 한 끼!</h2>
-  {% if max_discount %}<p class="sale">최대 {{ max_discount }}% 할인</p>{% endif %}
+<section class="kit">
+  <div class="t">
+    <h2>지금 바로 시작하는<br>간편한 한 끼!</h2>
+    <a class="btn p round" href="/shop/shop/?type=mealkit&sale=1">밀키트 보러가기 ›</a>
+  </div>
+  <div class="pic" style="background-image:url('{% static 'img/kit.png' %}')">
+    {% if max_discount %}<div class="off"><small>최대</small>{{ max_discount }}%</div>{% endif %}
+  </div>
+</section>
+{% if sale_kits %}
+<section class="sec">
   <div class="grid">
     {% for p in sale_kits %}
-      <div class="card">
-        {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% endif %}
-        <h4><a href="/shop/detail/{{ p.id }}/">{{ p.name }}</a></h4>
+      <a class="card" href="/shop/detail/{{ p.id }}/">
+        {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="ph">🥡</div>{% endif %}
+        <h4>{{ p.name }}</h4>
         <p><del class="muted">{{ p.price }}원</del> <span class="sale">{{ p.sale_price }}원</span></p>
-      </div>
-    {% empty %}
-      <p class="muted">할인 중인 밀키트가 없어요.</p>
+      </a>
     {% endfor %}
   </div>
-  <p><a class="btn p" href="/shop/shop/?type=mealkit&sale=1">밀키트 보러가기 ›</a></p>
 </section>
+{% endif %}
 
 <!-- ⑥ 인기 회원 레시피 TOP 3 -->
-<section style="margin-bottom:24px;">
-  <h2>인기 회원 레시피 TOP 3 <a class="muted" href="/board/blist/?tab=recipe&sort=popular">더보기 ›</a></h2>
-  <div class="grid">
+<section class="sec">
+  <div class="sec-h"><h2>🏆 인기 회원 레시피 TOP 3</h2><a href="/board/blist/?tab=recipe&sort=popular">더보기 ›</a></div>
+  <div class="grid-3">
     {% for m in top3 %}
-      <div class="card">
-        {% if m.image %}<img src="{{ m.image.url }}" alt="{{ m.title }}">{% endif %}
-        <h4><a href="/board/recipe/{{ m.id }}/">{{ forloop.counter }}. {{ m.title }}</a></h4>
-        <p class="muted">좋아요 {{ m.like_n }} · 인기 셰프 {{ m.user.username }}</p>
-      </div>
+      <a class="card" href="/board/recipe/{{ m.id }}/">
+        {% if m.image %}<img class="thumb" src="{{ m.image.url }}" alt="{{ m.title }}">{% else %}<div class="ph">🥘</div>{% endif %}
+        <h4>{{ forloop.counter }}. {{ m.title }}</h4>
+        <span class="badge">인기 셰프</span> <span class="muted">♥ {{ m.like_n }}</span>
+      </a>
     {% empty %}
-      <p class="muted">아직 인기 레시피가 없어요.</p>
+      <div class="card"><p class="muted">아직 인기 레시피가 없어요. 좋아요 3개 이상 받은 레시피가 여기에 올라와요.</p></div>
     {% endfor %}
   </div>
 </section>
 
 <!-- ⑦ 최신 사용후기 -->
-<section>
-  <h2>최신 사용후기 <a class="muted" href="/board/blist/">전체 보기 ›</a></h2>
+<section class="sec">
+  <div class="sec-h"><h2>최신 사용후기</h2><a href="/board/blist/">전체 보기 ›</a></div>
   <div class="grid">
     {% for rv in reviews %}
       <div class="card">
         {% if rv.image %}<img src="{{ rv.image.url }}" alt="{{ rv.dish_title }}">{% endif %}
-        <p>{{ rv.stars }}</p>
-        <p>{{ rv.content|truncatechars:50 }}</p>
-        <p class="muted">{{ rv.dish_title }} · {{ rv.user.username }}님 · {{ rv.created_at|date:"m.d" }}</p>
+        <div class="review">
+          <div class="avatar">{{ rv.user.username|first|upper }}</div>
+          <div>
+            <div class="stars">{{ rv.stars }}</div>
+            <p style="margin:4px 0">{{ rv.content|truncatechars:40 }}</p>
+            <span class="muted">{{ rv.dish_title }} · {{ rv.user.username }}님 · {{ rv.created_at|date:"m.d" }}</span>
+          </div>
+        </div>
       </div>
     {% empty %}
-      <p class="muted">아직 후기가 없어요.</p>
+      <div class="card"><p class="muted">아직 후기가 없어요.</p></div>
     {% endfor %}
   </div>
 </section>
-
 {% endblock %}

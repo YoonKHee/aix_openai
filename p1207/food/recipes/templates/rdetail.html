@@ -1,35 +1,56 @@
 {% extends 'base.html' %}
 {% block title %}{{ dish.title }}{% endblock %}
 {% block content %}
-    <a href="/recipes/result/{{ photo.id }}/">← 추천 결과로</a>
-    <h2>{{ dish.title }}</h2>
-    <p>{{ dish.description }} · {{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</p>
-    {% if error %}<p>{{ error }}</p>{% endif %}
+<p><a class="muted" href="/recipes/result/{{ photo.id }}/">← 추천 결과로</a></p>
 
-    {% if info %}
-        <h3>조리법 선택</h3>
-        {% for m in info.methods %}
-        <a href="?method={{ m }}">{% if m == info.method %}<b>{{ m }}</b>{% else %}{{ m }}{% endif %}</a>
-        {% endfor %}
+<div class="step-box">
+  <div class="detail">
+    <!-- 왼쪽 : 사진, 다른 사람 결과물 -->
+    <div>
+      <div class="ph lg">🍳</div>
+      <div class="lab">⑩ 다른 사람 결과물</div>
+      <a class="btn block" href="/board/blist/?tab=review&dish={{ dish.title|urlencode }}">이 요리 후기 보기</a>
+      <a class="btn p block" style="margin-top:8px" href="/board/review/new/?dish={{ dish.title|urlencode }}">📷 완성 사진 후기 쓰기</a>
+    </div>
 
-        <h3>재료 ({{ info.servings }}인분)</h3>
-        <ul>{% for i in info.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+    <!-- 오른쪽 : 레시피 -->
+    <div>
+      <h2>{{ dish.title }}</h2>
+      <p class="muted">{{ dish.description }} · ⏱ {{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</p>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
-        <h3>레시피</h3>
-        <ol>{% for s in info.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+      {% if info %}
+        <div class="lab">⑦ 조리법 선택</div>
+        <div class="chips">
+          {% for m in info.methods %}
+            <a class="chip {% if m == info.method %}on{% endif %}" href="?method={{ m }}">{{ m }}</a>
+          {% endfor %}
+        </div>
 
-        <h3>다음 단계</h3>
-        <a href="/shop/shop/?items={{ dish.missing|join:',' }}">부족한 재료 구매</a>
-        <a href="/shop/shop/?q={{ dish.title }}">밀키트로 구매</a>
+        <div class="lab">재료 ({{ info.servings }}인분)</div>
+        <ul class="ing-list">{% for i in info.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
 
-        <h3>곁들임 요리</h3>
-        <ul>
-        {% for side in info.side_dishes %}
-            <li>{{ side.kind }}: {{ side.title }}{% if side.uses_leftover %} (남은 재료로 가능){% endif %}</li>
-        {% endfor %}
-        </ul>
-    {% endif %}
+        <div class="lab">레시피</div>
+        <ol class="steps">{% for s in info.steps %}<li>{{ s }}</li>{% endfor %}</ol>
 
-    <h3>다른 사람 결과물</h3>
-    <p>준비 중</p>
+        <div class="lab">⑧ 다음 단계</div>
+        <div class="grid-2">
+          <a class="btn block" href="/shop/shop/?items={{ dish.missing|join:',' }}">🛒 부족한 재료 구매</a>
+          <a class="btn block" href="/shop/shop/?type=mealkit&q={{ dish.title|urlencode }}">📦 밀키트로 구매</a>
+        </div>
+
+        <div class="lab">⑨ 곁들임 요리 (남은 재료로 먼저 추천)</div>
+        <div class="side">
+          {% for side in info.side_dishes %}
+            <div>
+              <span class="muted">{{ side.kind }}</span><br>
+              <b>{{ side.title }}</b><br>
+              {% if side.uses_leftover %}<span class="badge">남은 재료로 가능</span>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
 {% endblock %}

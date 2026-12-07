@@ -1,14 +1,46 @@
 {% extends 'base.html' %}
 {% block title %}요리추천{% endblock %}
 {% block content %}
-    <h2>STEP 1 · 사진 올리기</h2>
-    <p>냉장고 야채칸 사진을 올리면 만들 수 있는 요리를 추천해 드려요</p>
+{% include 'rstep.html' with step=1 %}
 
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.image.label_tag }} {{ form.image }}
-        {{ form.cuisines.label_tag }} {{ form.cuisines }}
-        {{ form.errors }}
-        <button type="submit">다음: 재료 분석하기</button>
-  </form>
+<form method="post" enctype="multipart/form-data" class="step-box">
+  {% csrf_token %}
+  <h2>STEP 1 · 사진 올리기</h2>
+  <p class="sub">냉장고 야채칸 사진을 올리면 만들 수 있는 요리를 추천해 드려요</p>
+  {% if form.errors %}<div class="error">{{ form.errors }}</div>{% endif %}
+
+  <div class="cols">
+    <div>
+      <div class="lab">① 추천 방식</div>
+      <div class="tabs">
+        <span class="btn on">📷 사진으로 추천</span>
+        <span class="btn off">메뉴 직접 입력 (준비 중)</span>
+      </div>
+
+      <div class="lab">③ 요리 분류</div>
+      <div class="chips">{{ form.cuisines }}</div>
+    </div>
+
+    <div>
+      <div class="lab">② 사진 업로드</div>
+      <label class="drop">
+        <span class="icon">📷</span>
+        <span>야채칸 사진을 끌어다 놓거나<br>눌러서 올리기</span>
+        <img class="preview" id="preview" alt="" hidden>
+        {{ form.image }}
+      </label>
+      <p style="text-align:right; margin-top:18px;">
+        <button class="btn p lg" type="submit">다음: 재료 분석하기 →</button>
+      </p>
+    </div>
+  </div>
+</form>
+
+<script>
+  // 사진을 고르면 업로드 칸에 미리보기
+  document.querySelector('.drop input[type=file]').addEventListener('change', function () {
+    const img = document.getElementById('preview');
+    if (this.files[0]) { img.src = URL.createObjectURL(this.files[0]); img.hidden = false; }
+  });
+</script>
 {% endblock %}

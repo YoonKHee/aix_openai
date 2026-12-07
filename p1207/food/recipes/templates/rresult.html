@@ -1,24 +1,42 @@
 {% extends 'base.html' %}
 {% block title %}추천 결과{% endblock %}
 {% block content %}
-    <h2>STEP 3 · 추천 결과</h2>
-    <p>재료: {{ ingredients|join:", " }} · 분류: {{ cuisines|join:", " }}</p>
-    {% if error %}<p>{{ error }}</p>{% endif %}
+{% include 'rstep.html' with step=3 %}
 
-    <h3>추천 요리 2가지</h3>
+<div class="step-box">
+  <h2>STEP 3 · 추천 결과</h2>
+  <p class="sub">재료: {{ ingredients|join:", " }}{% if cuisines %} · 분류: {{ cuisines|join:", " }}{% endif %}</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <div class="lab">⑤ 추천 요리 2가지</div>
+  <div class="grid-2">
     {% for dish in data.main %}
-        <div>
-        <h4><a href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0 }}/">{{ dish.title }}</a></h4>
-        <p>{{ dish.description }}</p>
-        <p>{{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</p>
-        {% if dish.missing %}<p>부족한 재료: {{ dish.missing|join:", " }}</p>{% endif %}
+      <a class="dish" href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0 }}/">
+        <div class="ph">{% cycle '🍳' '🥘' %}</div>
+        <div class="body">
+          <h3>{{ dish.title }}</h3>
+          <p>{{ dish.description }}</p>
+          <span class="muted">⏱ {{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</span>
+          {% if dish.missing %}
+            <p style="margin-top:6px;"><span class="badge warn">부족: {{ dish.missing|join:", " }}</span></p>
+          {% else %}
+            <p style="margin-top:6px;"><span class="badge">재료 모두 있음</span></p>
+          {% endif %}
         </div>
+      </a>
     {% endfor %}
+  </div>
 
-    <h3>추천 요리 더 보기</h3>
-    <ul>
-        {% for dish in data.more %}
-        <li><a href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0|add:2 }}/">{{ dish.title }}</a> ({{ dish.cook_time }}분)</li>
-        {% endfor %}
-    </ul>
+  {% if data.more %}
+    <div class="lab">⑥ 추천 요리 더 보기</div>
+    <div class="more">
+      {% for dish in data.more %}
+        <a href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0|add:2 }}/">
+          <b>{{ dish.title }}</b><br>
+          <span class="muted">⏱ {{ dish.cook_time }}분 · {{ dish.difficulty }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
 {% endblock %}

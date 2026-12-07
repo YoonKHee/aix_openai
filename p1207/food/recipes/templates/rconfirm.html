@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}재료 확인{% endblock %}
+{% block content %}
+{% include 'rstep.html' with step=2 %}
+
+<form method="post" class="step-box">
+  {% csrf_token %}
+  <h2>STEP 2 · 재료 확인</h2>
+  <p class="sub">④ 사진에서 찾은 재료예요. 틀리면 고쳐 주세요.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <div class="cols">
+    <div>
+      <img class="photo-prev" src="{{ photo.image.url }}" alt="올린 사진">
+      <p style="text-align:center;"><a class="muted" href="/recipes/recipes/">↻ 다시 사진 찍기</a></p>
+    </div>
+
+    <div>
+      <div class="lab">인식된 재료 (체크를 풀면 빠져요)</div>
+      <div class="chips">
+        {% for ing in ingredients %}
+          <label><input type="checkbox" name="keep" value="{{ ing.id }}" checked> {{ ing.name }}</label>
+        {% empty %}
+          <p class="muted">찾은 재료가 없어요. 아래에 직접 입력해 주세요.</p>
+        {% endfor %}
+      </div>
+
+      <div class="lab">+ 재료 추가 (쉼표로 구분)</div>
+      <input type="text" name="extra" placeholder="양파, 버섯" style="width:100%">
+
+      {% if user.is_authenticated %}
+        <label class="check"><input type="checkbox" name="save_fridge" checked> 인식 결과를 내 냉장고에 저장</label>
+      {% else %}
+        <p class="muted" style="margin:16px 0;"><a href="/mypage/login/">로그인</a>하면 재료를 내 냉장고에 저장할 수 있어요.</p>
+      {% endif %}
+
+      <button class="btn p lg block" type="submit">이 재료로 추천받기 →</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
