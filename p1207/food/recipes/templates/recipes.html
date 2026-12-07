@@ -5,33 +5,33 @@
 
 <form method="post" enctype="multipart/form-data" class="step-box">
   {% csrf_token %}
-  <h2>STEP 1 · 사진 올리기</h2>
-  <p class="sub">냉장고 야채칸 사진을 올리면 만들 수 있는 요리를 추천해 드려요</p>
+  <h2>야채칸 사진을 올려 주세요</h2>
+  <p class="sub">사진 속 재료를 찾아서, 고른 분류 안에서 만들 수 있는 요리를 추천해요.</p>
   {% if form.errors %}<div class="error">{{ form.errors }}</div>{% endif %}
 
   <div class="cols">
     <div>
-      <div class="lab">① 추천 방식</div>
+      <div class="lab">추천 방식</div>
       <div class="tabs">
-        <span class="btn on">📷 사진으로 추천</span>
-        <a class="btn" href="/recipes/direct/">✏️ 메뉴 직접 입력</a>
+        <span class="btn on">사진으로 추천</span>
+        <a class="btn" href="/recipes/direct/">메뉴 이름으로 찾기</a>
       </div>
 
-      <div class="lab">③ 요리 분류</div>
+      <div class="lab">요리 분류 (여러 개 고를 수 있어요)</div>
       <div class="chips">{{ form.cuisines }}</div>
     </div>
 
     <div>
-      <div class="lab">② 사진 업로드</div>
+      <div class="lab">사진</div>
       <label class="drop">
-        <span class="icon">📷</span>
-        <span>야채칸 사진을 끌어다 놓거나<br>눌러서 올리기</span>
-        <img class="preview" id="preview" alt="" hidden>
+        <span class="big">여기에 사진을 놓으세요</span>
+        <span class="muted">또는 눌러서 파일 고르기</span>
+        <img class="preview" id="preview" alt="고른 사진 미리보기" hidden>
         {{ form.image }}
       </label>
-      <p style="text-align:right; margin-top:18px;">
-        <button class="btn p lg" type="submit">다음: 재료 분석하기 →</button>
-      </p>
+      <div class="actions">
+        <button class="btn p lg" type="submit">재료 찾기</button>
+      </div>
     </div>
   </div>
 </form>

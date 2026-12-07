@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}나홀로 요리{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -20,7 +23,7 @@
       <a href="/mypage/mypage/" {% if '/mypage/mypage/' in request.path %}class="on"{% endif %}>마이페이지</a>
     </nav>
     <form class="search" action="/shop/shop/" method="get">
-      <input type="text" name="q" placeholder="레시피 · 상품을 검색해 보세요">
+      <input type="text" name="q" placeholder="상품 검색" aria-label="상품 검색">
     </form>
     <div class="util">
       <a href="/shop/cart/">장바구니</a>
@@ -44,7 +47,7 @@
 <!-- ⑧ 푸터 -->
 <footer class="site-footer">
   <div class="wrap">
-    <div><b>나홀로 요리</b><br>회사 정보 · 사업자 정보<br>고객센터 평일 10:00 ~ 18:00</div>
+    <div><b>나홀로 요리</b>혼자, 또는 둘이 먹는 저녁을 위한 요리 추천<br>고객센터 평일 10시부터 18시까지</div>
     <div class="links"><span>이용약관</span><span>개인정보처리방침</span><span>고객센터</span></div>
   </div>
 </footer>

@@ -1,20 +1,19 @@
 {% extends 'base.html' %}
-{% block title %}{% if q %}{{ q }}{% else %}메뉴 직접 입력{% endif %}{% endblock %}
+{% block title %}{% if q %}{{ q }}{% else %}메뉴 이름으로 찾기{% endif %}{% endblock %}
 {% block content %}
 
-<!-- 입력 -->
 <form method="get" class="step-box" style="margin-bottom:24px;">
-  <div class="tabs" style="flex-direction:row; margin-bottom:18px;">
-    <a class="btn" href="/recipes/recipes/">📷 사진으로 추천</a>
-    <span class="btn on">✏️ 메뉴 직접 입력</span>
+  <div class="tabs" style="flex-direction:row; margin-bottom:24px;">
+    <a class="btn" href="/recipes/recipes/">사진으로 추천</a>
+    <span class="btn on">메뉴 이름으로 찾기</span>
   </div>
-  <h2>먹고 싶은 요리가 있나요?</h2>
-  <p class="sub">요리 이름이나 재료를 입력하면 조리법과 레시피를 바로 알려 드려요</p>
+  <h2>오늘 뭐 먹고 싶어요?</h2>
+  <p class="sub">요리 이름이나 재료를 적으면 조리법과 만드는 법을 바로 보여 드려요.</p>
   <div style="display:flex; gap:10px;">
-    <input type="text" name="q" value="{{ q }}" placeholder="예: 김치찌개, 생선, 크림 파스타" style="flex:1; height:48px;" required>
-    <button class="btn p lg" type="submit">레시피 보기</button>
+    <input type="text" name="q" value="{{ q }}" placeholder="김치찌개, 생선, 크림 파스타" aria-label="요리 이름" style="flex:1; height:54px; font-size:17px;" required>
+    <button class="btn p lg" type="submit">찾기</button>
   </div>
-  <div class="chips" style="margin-top:12px;">
+  <div class="chips" style="margin-top:14px;">
     <a class="chip" href="?q=김치찌개">김치찌개</a>
     <a class="chip" href="?q=생선">생선</a>
     <a class="chip" href="?q=토마토 달걀볶음">토마토 달걀볶음</a>
@@ -24,15 +23,14 @@
 
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
-<!-- 결과 : 요리 상세와 같은 화면 -->
 {% if info %}
 <div class="step-box">
   <div class="detail">
     <div>
-      <div class="ph lg">🍳</div>
-      <div class="lab">다른 사람 결과물</div>
+      <div class="ph lg y" data-c="{{ q|first }}"></div>
+      <div class="lab">다른 사람이 만든 결과</div>
       <a class="btn block" href="/board/blist/?tab=review&dish={{ q|urlencode }}">이 요리 후기 보기</a>
-      <a class="btn p block" style="margin-top:8px" href="/board/review/new/?dish={{ q|urlencode }}">📷 완성 사진 후기 쓰기</a>
+      <a class="btn p block" style="margin-top:8px" href="/board/review/new/?dish={{ q|urlencode }}">완성 사진으로 후기 쓰기</a>
     </div>
 
     <div>
@@ -40,36 +38,35 @@
       {% if have %}
         <p class="muted">내 냉장고 재료 {{ have|length }}개와 비교했어요.</p>
       {% elif not user.is_authenticated %}
-        <p class="muted"><a href="/mypage/login/">로그인</a>하면 내 냉장고 재료와 비교해 부족한 재료를 알려 드려요.</p>
+        <p class="muted"><a href="/mypage/login/"><u>로그인</u></a>하면 내 냉장고와 비교해서 부족한 재료를 알려 드려요.</p>
       {% endif %}
 
-      <div class="lab">조리법 선택</div>
+      <div class="lab">조리법</div>
       <div class="chips">
         {% for m in info.methods %}
           <a class="chip {% if m == info.method %}on{% endif %}" href="?q={{ q|urlencode }}&method={{ m|urlencode }}">{{ m }}</a>
         {% endfor %}
       </div>
 
-      <div class="lab">재료 ({{ info.servings }}인분)</div>
+      <div class="lab">재료 {{ info.servings }}인분</div>
       <ul class="ing-list">{% for i in info.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
-      {% if missing %}<p><span class="badge warn">부족: {{ missing|join:", " }}</span></p>{% endif %}
+      {% if missing %}<p><span class="badge warn">{{ missing|join:", " }} 필요</span></p>{% endif %}
 
-      <div class="lab">레시피</div>
+      <div class="lab">만드는 법</div>
       <ol class="steps">{% for s in info.steps %}<li>{{ s }}</li>{% endfor %}</ol>
 
-      <div class="lab">다음 단계</div>
-      <div class="grid-2">
-        <a class="btn block" href="/shop/shop/?items={{ buy_items|join:',' }}">🛒 {% if have %}부족한 재료 구매{% else %}재료 구매{% endif %}</a>
-        <a class="btn block" href="/shop/shop/?type=mealkit&q={{ q|urlencode }}">📦 밀키트로 구매</a>
+      <div class="grid-2" style="margin-top:24px;">
+        <a class="btn y block" href="/shop/shop/?items={{ buy_items|join:',' }}">{% if have %}부족한 재료 사기{% else %}재료 사기{% endif %}</a>
+        <a class="btn block" href="/shop/shop/?type=mealkit&q={{ q|urlencode }}">밀키트로 사기</a>
       </div>
 
-      <div class="lab">곁들임 요리</div>
+      <div class="lab">같이 먹으면 좋은 요리</div>
       <div class="side">
         {% for side in info.side_dishes %}
           <a href="?q={{ side.title|urlencode }}">
-            <span class="muted">{{ side.kind }}</span><br>
-            <b>{{ side.title }}</b><br>
-            {% if side.uses_leftover %}<span class="badge">남은 재료로 가능</span>{% endif %}
+            <span class="kind">{{ side.kind }}</span>
+            <b>{{ side.title }}</b>
+            {% if side.uses_leftover %}<br><span class="badge">남은 재료로 가능</span>{% endif %}
           </a>
         {% endfor %}
       </div>
