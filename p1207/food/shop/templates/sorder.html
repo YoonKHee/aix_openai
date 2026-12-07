@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}주문 완료{% endblock %}
+{% block content %}
+<h2>주문이 완료되었어요</h2>
+<div class="card">
+  <p class="muted">주문번호 {{ order.id }} · {{ order.created_at|date:"Y.m.d H:i" }}</p>
+  <ul>
+    {% for item in order.items.all %}
+      <li>{{ item.name }} × {{ item.quantity }} = {{ item.price }}원</li>
+    {% endfor %}
+  </ul>
+  <h3>총 {{ order.total }}원</h3>
+</div>
+<a class="btn" href="/mypage/mypage/">주문 내역 보기</a>
+<a class="btn p" href="/home/">메인으로</a>
+{% endblock %}

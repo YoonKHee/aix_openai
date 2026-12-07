@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}레시피 올리기{% endblock %}
+{% block content %}
+<h2>나만의 레시피 올리기</h2>
+<form method="post" enctype="multipart/form-data" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn p" type="submit">등록</button>
+  <a class="btn" href="/board/blist/?tab=recipe">취소</a>
+</form>
+{% endblock %}

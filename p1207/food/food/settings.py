@@ -134,3 +134,8 @@ MAILERS = {
 STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# 로그인
+LOGIN_URL = '/mypage/login/'           # 로그인이 필요할 때 보낼 주소
+LOGIN_REDIRECT_URL = '/home/'          # 로그인 후 이동
+LOGOUT_REDIRECT_URL = '/home/'         # 로그아웃 후 이동

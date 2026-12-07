@@ -1,5 +1,47 @@
 {% extends 'base.html' %}
-<h1> 커뮤니티 </h1>
+{% block title %}커뮤니티{% endblock %}
 {% block content %}
+<h2>커뮤니티</h2>
 
+<p>
+  <a class="btn {% if tab == 'review' %}p{% endif %}" href="?tab=review">사용후기</a>
+  <a class="btn {% if tab == 'recipe' %}p{% endif %}" href="?tab=recipe">회원 레시피</a>
+</p>
+
+{% if tab == 'recipe' %}
+  <p>
+    <a href="?tab=recipe&sort=popular">{% if sort == 'popular' %}<b>인기순</b>{% else %}인기순{% endif %}</a> ·
+    <a href="?tab=recipe&sort=latest">{% if sort == 'latest' %}<b>최신순</b>{% else %}최신순{% endif %}</a>
+    <a class="btn p" style="float:right" href="/board/recipe/new/">레시피 올리기</a>
+  </p>
+  <div class="grid">
+    {% for m in posts %}
+      <div class="card">
+        {% if m.image %}<img src="{{ m.image.url }}" alt="{{ m.title }}">{% endif %}
+        <h4><a href="/board/recipe/{{ m.id }}/">{{ m.title }}</a></h4>
+        <p class="muted">{{ m.user.username }} · 좋아요 {{ m.like_n }}{% if m.like_n >= popular_min %} · 인기 셰프{% endif %}</p>
+      </div>
+    {% empty %}
+      <p class="muted">아직 회원 레시피가 없어요.</p>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>
+    {% if dish %}<b>{{ dish }}</b> 후기만 보는 중 · <a href="?tab=review">전체 보기</a>{% endif %}
+    <a class="btn p" style="float:right" href="/board/review/new/">후기 쓰기</a>
+  </p>
+  <div class="grid">
+    {% for rv in posts %}
+      <div class="card">
+        {% if rv.image %}<img src="{{ rv.image.url }}" alt="{{ rv.dish_title }}">{% endif %}
+        <p>{{ rv.stars }}</p>
+        <h4><a href="?tab=review&dish={{ rv.dish_title|urlencode }}">{{ rv.dish_title }}</a></h4>
+        <p>{{ rv.content|linebreaksbr }}</p>
+        <p class="muted">{{ rv.user.username }}님 · {{ rv.created_at|date:"Y.m.d" }}</p>
+      </div>
+    {% empty %}
+      <p class="muted">아직 후기가 없어요.</p>
+    {% endfor %}
+  </div>
+{% endif %}
 {% endblock %}
