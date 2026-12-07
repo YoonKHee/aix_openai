@@ -3,56 +3,50 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}나홀로 요리{% endblock %}</title>
-<style>
-  body { margin: 0; font-family: sans-serif; background: #fbf6ee; color: #2f2a24; }
-  header { display: flex; align-items: center; gap: 24px; padding: 14px 40px; background: #fff; border-bottom: 1px solid #eee4d6; }
-  header .logo { font-weight: bold; font-size: 20px; color: #4e5d28; text-decoration: none; }
-  header nav a { margin-right: 18px; color: #2f2a24; text-decoration: none; }
-  header .user { margin-left: auto; display: flex; gap: 10px; align-items: center; }
-  main { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
-  footer { margin-top: 40px; padding: 24px 40px; background: #3d3a2f; color: #d8d0c2; font-size: 13px; }
-  .btn { display: inline-block; padding: 8px 16px; border-radius: 8px; border: 1px solid #c8d2a3; background: #fff; color: #4e5d28; text-decoration: none; cursor: pointer; }
-  .btn.p { background: #6b7f3a; border-color: #6b7f3a; color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid #efe5d6; border-radius: 12px; padding: 14px; }
-  .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
-  .muted { color: #8a8073; font-size: 13px; }
-  .sale { color: #c0392b; font-weight: bold; }
-</style>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-<header>
-  <a class="logo" href="/home/">나홀로 요리</a>
-  <nav>
-    <a href="/recipes/recipes/">요리추천</a>
-    <a href="/shop/shop/?type=grocery">식재료 구매</a>
-    <a href="/shop/shop/?type=mealkit">밀키트</a>
-    <a href="/board/blist/">커뮤니티</a>
-    <a href="/mypage/mypage/">마이페이지</a>
-  </nav>
-  <div class="user">
-    <a href="/shop/cart/">장바구니</a>
-    {% if user.is_authenticated %}
-      <span>{{ user.username }}님</span>
-      <form method="post" action="/mypage/logout/" style="display:inline">
-        {% csrf_token %}
-        <button class="btn" type="submit">로그아웃</button>
-      </form>
-    {% else %}
-      <a class="btn" href="/mypage/login/">로그인</a>
-      <a class="btn p" href="/mypage/signup/">회원가입</a>
-    {% endif %}
+<!-- ① 헤더 -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/home/"><span class="logo-mark"></span>나홀로 요리</a>
+    <nav class="gnb">
+      <a href="/recipes/recipes/" {% if '/recipes/' in request.path %}class="on"{% endif %}>요리추천</a>
+      <a href="/shop/shop/?type=grocery" {% if request.GET.type == 'grocery' %}class="on"{% endif %}>식재료 구매</a>
+      <a href="/shop/shop/?type=mealkit" {% if request.GET.type == 'mealkit' %}class="on"{% endif %}>밀키트</a>
+      <a href="/board/blist/" {% if '/board/' in request.path %}class="on"{% endif %}>커뮤니티</a>
+      <a href="/mypage/mypage/" {% if '/mypage/mypage/' in request.path %}class="on"{% endif %}>마이페이지</a>
+    </nav>
+    <form class="search" action="/shop/shop/" method="get">
+      <input type="text" name="q" placeholder="레시피 · 상품을 검색해 보세요">
+    </form>
+    <div class="util">
+      <a href="/shop/cart/">장바구니</a>
+      {% if user.is_authenticated %}
+        <span>{{ user.username }}님</span>
+        <form method="post" action="/mypage/logout/">
+          {% csrf_token %}
+          <button class="btn" type="submit">로그아웃</button>
+        </form>
+      {% else %}
+        <a class="btn p" href="/mypage/login/">로그인</a>
+      {% endif %}
+    </div>
   </div>
 </header>
 
-<main>
+<main class="wrap">
   {% block content %}{% endblock %}
 </main>
 
-<footer>
-  <b>나홀로 요리</b><br>
-  회사 정보 · 고객센터 평일 10:00 ~ 18:00 · 이용약관 · 개인정보처리방침
+<!-- ⑧ 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div><b>나홀로 요리</b><br>회사 정보 · 사업자 정보<br>고객센터 평일 10:00 ~ 18:00</div>
+    <div class="links"><span>이용약관</span><span>개인정보처리방침</span><span>고객센터</span></div>
+  </div>
 </footer>
 </body>
 </html>
