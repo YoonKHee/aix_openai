@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}요리추천{% endblock %}
+{% block content %}
+    <h2>STEP 1 · 사진 올리기</h2>
+    <p>냉장고 야채칸 사진을 올리면 만들 수 있는 요리를 추천해 드려요</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.image.label_tag }} {{ form.image }}
+        {{ form.cuisines.label_tag }} {{ form.cuisines }}
+        {{ form.errors }}
+        <button type="submit">다음: 재료 분석하기</button>
+  </form>
+{% endblock %}

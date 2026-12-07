@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ dish.title }}{% endblock %}
+{% block content %}
+    <a href="/recipes/result/{{ photo.id }}/">← 추천 결과로</a>
+    <h2>{{ dish.title }}</h2>
+    <p>{{ dish.description }} · {{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</p>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+
+    {% if info %}
+        <h3>조리법 선택</h3>
+        {% for m in info.methods %}
+        <a href="?method={{ m }}">{% if m == info.method %}<b>{{ m }}</b>{% else %}{{ m }}{% endif %}</a>
+        {% endfor %}
+
+        <h3>재료 ({{ info.servings }}인분)</h3>
+        <ul>{% for i in info.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+
+        <h3>레시피</h3>
+        <ol>{% for s in info.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+
+        <h3>다음 단계</h3>
+        <a href="/shop/shop/?items={{ dish.missing|join:',' }}">부족한 재료 구매</a>
+        <a href="/shop/shop/?q={{ dish.title }}">밀키트로 구매</a>
+
+        <h3>곁들임 요리</h3>
+        <ul>
+        {% for side in info.side_dishes %}
+            <li>{{ side.kind }}: {{ side.title }}{% if side.uses_leftover %} (남은 재료로 가능){% endif %}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h3>다른 사람 결과물</h3>
+    <p>준비 중</p>
+{% endblock %}

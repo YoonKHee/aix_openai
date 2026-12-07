@@ -1,0 +1,27 @@
+
+    <!-- templates/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}나홀로 요리{% endblock %}</title>
+</head>
+<body>
+<header>
+    <a href="/home/">나홀로 요리</a>
+    <nav>
+        <a href="/recipes/recipes/">요리추천</a>
+        <a href="/shop/shop/">식재료 · 밀키트</a>
+        <a href="/board/blist/">커뮤니티</a>
+        <a href="/mypage/mypage/">마이페이지</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>회사 정보 · 고객센터 · 이용약관</footer>
+</body>
+</html>

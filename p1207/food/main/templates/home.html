@@ -1,0 +1,12 @@
+<!-- templates/main/home.html -->
+{% extends 'base.html' %}
+{% block content %}
+    <section>
+    <h2>냉장고 사진 한 장으로 오늘 요리 추천</h2>
+    <a href="{% url 'recipes:recipes' %}">사진 올리기</a>
+    </section>
+    <section><h3>오늘의 추천 · 15분 요리</h3></section>
+    <section><h3>할인 밀키트</h3></section>
+    <section><h3>인기 회원 레시피 TOP 3</h3></section>
+    <section><h3>최신 사용후기</h3></section>
+{% endblock %}

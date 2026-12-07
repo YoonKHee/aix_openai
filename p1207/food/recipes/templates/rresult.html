@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}추천 결과{% endblock %}
+{% block content %}
+    <h2>STEP 3 · 추천 결과</h2>
+    <p>재료: {{ ingredients|join:", " }} · 분류: {{ cuisines|join:", " }}</p>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+
+    <h3>추천 요리 2가지</h3>
+    {% for dish in data.main %}
+        <div>
+        <h4><a href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0 }}/">{{ dish.title }}</a></h4>
+        <p>{{ dish.description }}</p>
+        <p>{{ dish.cook_time }}분 · 난이도 {{ dish.difficulty }}</p>
+        {% if dish.missing %}<p>부족한 재료: {{ dish.missing|join:", " }}</p>{% endif %}
+        </div>
+    {% endfor %}
+
+    <h3>추천 요리 더 보기</h3>
+    <ul>
+        {% for dish in data.more %}
+        <li><a href="/recipes/detail/{{ photo.id }}/{{ forloop.counter0|add:2 }}/">{{ dish.title }}</a> ({{ dish.cook_time }}분)</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
