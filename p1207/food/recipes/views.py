@@ -216,6 +216,7 @@ def result(request, photo_id):
             error = f'요리 추천에 실패했어요: {e}'
 
     return render(request, 'rresult.html', {
+        'photo': photo,
         'ingredients': ingredients,
         'cuisines': cuisines,
         'data': data,
@@ -256,8 +257,42 @@ def detail(request, photo_id, idx):
     })
 
 
+#-------------------------------------------------------------------
+# 메뉴 직접 입력 : 먹고 싶은 요리 이름을 입력하면 바로 레시피 보여 주기
+def direct(request):
+    q = request.GET.get('q', '').strip()                    # 입력한 요리 이름 (예: 김치찌개, 생선)
+    method = request.GET.get('method')                      # 조리법 버튼을 누르면 ?method=찜
 
+    have = []                                               # 로그인했으면 내 냉장고 재료와 비교
+    if request.user.is_authenticated:
+        have = [f.ingredient.name for f in FridgeItem.objects.filter(user=request.user).select_related('ingredient')]
 
+    info = None
+    error = None
+    if q:
+        key = f'direct_{q}_{method}'                        # 요리·조리법마다 따로 보관
+        info = request.session.get(key)
+        if info is None:
+            try:
+                info = recipe_detail(q, have, method).model_dump()
+                request.session[key] = info
+            except Exception as e:
+                error = f'레시피를 불러오지 못했어요: {e}'
 
+    names = []                                              # 재료 이름만 ('달걀 2개' → '달걀')
+    missing = []                                            # 내 냉장고에 없는 재료
+    if info:
+        for i in info['ingredients']:
+            name = i.split()[0]
+            names.append(name)
+            if have and not any(h in name or name in h for h in have):
+                missing.append(name)
 
-
+    return render(request, 'rdirect.html', {
+        'q': q,
+        'info': info,
+        'error': error,
+        'have': have,
+        'missing': missing,
+        'buy_items': missing if have else names,            # 냉장고 정보가 없으면 재료 전부
+    })
