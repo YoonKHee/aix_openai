@@ -216,6 +216,7 @@ def result(request, photo_id):
             error = f'요리 추천에 실패했어요: {e}'
 
     return render(request, 'rresult.html', {
+        'photo': photo,
         'ingredients': ingredients,
         'cuisines': cuisines,
         'data': data,
