@@ -159,7 +159,7 @@ th { background: #f3ebdf; font-size: 13px; }
 .ing-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
 .ing-list li { background: #f3ebdf; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
 .side { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.side div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; font-size: 14px; }
+.side div, .side a { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; font-size: 14px; }
 
 @media (max-width: 860px) {
   .site-header .wrap { flex-wrap: wrap; height: auto; padding: 12px 24px; gap: 12px; }

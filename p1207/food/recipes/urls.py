@@ -25,4 +25,5 @@ urlpatterns = [
     path('confirm/<int:photo_id>/', views.confirm, name='confirm'),
     path('result/<int:photo_id>/', views.result, name='result'),
     path('detail/<int:photo_id>/<int:idx>/', views.detail, name='detail'),
+    path('direct/', views.direct, name='direct'),
 ]
