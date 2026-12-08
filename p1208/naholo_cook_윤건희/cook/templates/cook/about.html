@@ -1,0 +1,98 @@
+{% extends 'cook/base.html' %}
+{% block title %}서비스 소개 | 나홀로쿡{% endblock %}
+{% comment %}
+  서비스 소개 (/about/) — 제안서 내용
+   1. 제안 목적  2. 핵심 기능  3. 메뉴 구조도  4. 스토리보드  5. 검증 · 테스트
+{% endcomment %}
+{% block content %}
+<div class="wrap page doc">
+  <h1 class="page-title">서비스 소개</h1>
+  <p class="page-desc">나홀로쿡은 냉장고에 남은 재료로 만들 수 있는 요리를 찾아 주고, 부족한 식재료와 밀키트를 배송하는 서비스입니다.<br>주 이용 대상은 혼자 사는 직장인과 신혼부부입니다.</p>
+
+  <h2 class="doc-h"><span>1</span>제안 목적</h2>
+  <table class="tbl">
+    <thead><tr><th style="width:22%">현재 문제</th><th>내용</th><th style="width:34%">해결 방법</th></tr></thead>
+    <tbody>
+      <tr><td>메뉴 결정</td><td>재료는 있는데 무엇을 만들지 몰라 검색에 시간이 걸림</td><td>사진 · 재료 입력으로 요리 2가지 추천</td></tr>
+      <tr><td>식재료 낭비</td><td>1~2인 가구는 재료를 다 쓰기 전에 상해서 버리는 경우가 많음</td><td>가진 재료 위주 추천, 소포장 판매</td></tr>
+      <tr><td>구매 동선</td><td>레시피 검색, 장보기, 밀키트 주문을 각각 다른 곳에서 해야 함</td><td>추천 결과에서 바로 장바구니 · 배송</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="doc-h"><span>2</span>핵심 기능</h2>
+  <ol class="flow">
+    <li><b>사진 업로드</b>냉장고 야채칸 사진 등록 (JPG, PNG)</li>
+    <li><b>재료 인식</b>이미지 분석 API로 식재료 이름 추출</li>
+    <li><b>요리 추천</b>주재료 일치율 상위 2개 레시피</li>
+    <li><b>주문 · 배송</b>부족한 재료 · 밀키트 장바구니 담기</li>
+  </ol>
+  <table class="tbl">
+    <thead><tr><th style="width:22%">구분</th><th>기능</th><th style="width:16%">상태</th></tr></thead>
+    <tbody>
+      <tr><td>필수</td><td>요리 추천 (사진 · 재료 입력), 레시피 검색 · 상세</td><td>구현</td></tr>
+      <tr><td>필수</td><td>식재료 구매, 밀키트 구매, 장바구니 · 주문</td><td>구현</td></tr>
+      <tr><td>필수</td><td>사용후기 작성 · 조회</td><td>구현</td></tr>
+      <tr><td>추가 제안</td><td>레시피 1인분 / 2인분 분량 자동 환산</td><td>구현</td></tr>
+      <tr><td>추가 제안</td><td>추천 결과에서 필요한 재료 한 번에 담기</td><td>구현</td></tr>
+      <tr><td>추가 제안</td><td>1인 가구 · 신혼부부 기획전, 가구 유형별 후기 필터</td><td>구현</td></tr>
+      <tr><td>추가 제안</td><td>유통기한 알림, 주간 식단표, 밀키트 정기 배송</td><td>다음 단계</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="doc-h"><span>3</span>메뉴 구조도</h2>
+  <div class="tree">
+    <p class="tree-root">나홀로쿡 홈</p>
+    <div class="tree-cols">
+      <dl><dt>냉장고 재료로 찾기</dt><dd>사진 업로드</dd><dd>재료 직접 입력</dd><dd>인식 재료 수정</dd><dd>추천 요리 2가지</dd></dl>
+      <dl><dt>레시피</dt><dd>목록 · 검색</dd><dd>분류 · 정렬</dd><dd>상세 (인분 조절)</dd></dl>
+      <dl><dt>식재료</dt><dd>상품 목록</dd><dd>정렬</dd><dd>장바구니 담기</dd></dl>
+      <dl><dt>밀키트</dt><dd>상품 목록</dd><dd>연결 레시피</dd><dd>장바구니 담기</dd></dl>
+      <dl><dt>후기</dt><dd>목록</dd><dd>가구 유형 필터</dd><dd>작성</dd></dl>
+      <dl><dt>장바구니</dt><dd>수량 변경</dd><dd>배송비 계산</dd><dd>주문서</dd><dd>주문 완료</dd></dl>
+    </div>
+  </div>
+
+  <h2 class="doc-h"><span>4</span>스토리보드</h2>
+  <div class="sb">
+    <div>
+      <p class="sb-title">메인페이지 <a href="{% url 'cook:home' %}">화면 보기</a></p>
+      <table class="tbl">
+        <tbody>
+          <tr><td>①</td><td>메인 배너 · 사진 업로드</td><td>사진 선택 → 미리보기 → 재료 분석 버튼</td></tr>
+          <tr><td>②</td><td>가진 재료로 찾기</td><td>재료 입력 검색, 자주 찾는 재료 링크</td></tr>
+          <tr><td>③</td><td>레시피</td><td>조회순 4개, 10분 요리 4개</td></tr>
+          <tr><td>④</td><td>식재료</td><td>판매량순 6개, 썸네일 위 담기 버튼</td></tr>
+          <tr><td>⑤</td><td>밀키트</td><td>판매량순 4개</td></tr>
+          <tr><td>⑥</td><td>기획전</td><td>1인 가구 · 신혼부부 · 저칼로리</td></tr>
+          <tr><td>⑦</td><td>고객 후기</td><td>평점 · 최근 후기 4건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="sb-title">요리추천 페이지 <a href="{% url 'cook:recommend' %}">화면 보기</a></p>
+      <table class="tbl">
+        <tbody>
+          <tr><td>①</td><td>사진으로 찾기</td><td>업로드 후 재료 분석</td></tr>
+          <tr><td>②</td><td>재료 직접 입력</td><td>쉼표로 구분해 입력</td></tr>
+          <tr><td>③</td><td>인식된 재료</td><td>눌러서 빼기 · 추가 후 다시 찾기</td></tr>
+          <tr><td>④</td><td>추천 요리 2가지</td><td>일치율, 조리 시간, 칼로리, 있는 · 필요한 재료</td></tr>
+          <tr><td>⑤</td><td>구매 연결</td><td>필요한 재료 담기, 밀키트 담기</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="doc-h"><span>5</span>검증 · 테스트</h2>
+  <table class="tbl">
+    <thead><tr><th style="width:16%">항목</th><th>테스트 방법</th><th>기대 결과</th></tr></thead>
+    <tbody>
+      <tr><td>사진 업로드</td><td>JPG · PNG 업로드 / 다른 형식 업로드</td><td>분석 진행 / 안내 메시지 표시</td></tr>
+      <tr><td>재료 인식</td><td>API 키 설정 / 미설정</td><td>AI 인식 결과 / 데모 재료 표시</td></tr>
+      <tr><td>요리 추천</td><td>애호박 · 두부 · 양파 입력</td><td>된장찌개 등 일치율 높은 2가지</td></tr>
+      <tr><td>장바구니</td><td>담기 · 수량 변경 · 삭제</td><td>금액과 배송비(3만 원 이상 무료) 계산</td></tr>
+      <tr><td>주문</td><td>필수 항목 누락 / 정상 입력</td><td>안내 메시지 / 주문 완료, 관리자 화면에 저장</td></tr>
+      <tr><td>후기</td><td>평점 · 내용 입력 후 등록</td><td>목록 맨 위 표시, 가구 유형 필터 동작</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

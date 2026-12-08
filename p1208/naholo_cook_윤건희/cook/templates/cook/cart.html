@@ -1,0 +1,40 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}장바구니 | 나홀로쿡{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">장바구니</h1>
+  <div class="cart-layout">
+    <div class="box">
+      {% for i in items %}
+      <div class="cart-row">
+        <div class="cart-img thumb">{% include 'cook/_thumb.html' with obj=i.p %}</div>
+        <div class="cart-name"><p>{{ i.p.name }}</p><small>{{ i.p.unit }} · {{ i.p.price|intcomma }}원</small></div>
+        <form method="post" action="{% url 'cook:cart_update' %}" class="qty">{% csrf_token %}
+          <input type="hidden" name="product" value="{{ i.p.pk }}">
+          <button name="qty" value="{{ i.qty|add:'-1' }}" aria-label="빼기">−</button><span>{{ i.qty }}</span><button name="qty" value="{{ i.qty|add:'1' }}" aria-label="더하기">+</button>
+        </form>
+        <b class="cart-sub">{{ i.subtotal|intcomma }}원</b>
+        <form method="post" action="{% url 'cook:cart_update' %}">{% csrf_token %}
+          <input type="hidden" name="product" value="{{ i.p.pk }}"><button class="cart-del" name="qty" value="0">삭제</button></form>
+      </div>
+      {% empty %}
+      <p class="empty">장바구니에 담긴 상품이 없습니다.<br><a href="{% url 'cook:recommend' %}">냉장고 재료로 요리를 찾아보세요.</a></p>
+      {% endfor %}
+    </div>
+    <aside class="box sum">
+      <div class="sum-row"><span>상품 금액</span><b>{{ total|intcomma }}원</b></div>
+      <div class="sum-row"><span>배송비</span><b>{% if fee %}{{ fee|intcomma }}원{% else %}0원{% endif %}</b></div>
+      {% if items and free_left %}<p class="hint">{{ free_left|intcomma }}원 더 담으면 무료배송</p>{% endif %}
+      <div class="sum-row total"><span>결제 예정 금액</span><b>{{ pay|intcomma }}원</b></div>
+      {% if items %}<a class="btn btn-main btn-block" href="{% url 'cook:order' %}">주문하기</a>{% endif %}
+    </aside>
+  </div>
+  {% if suggest %}
+  <section class="sec-sm">
+    <h2 class="h2">함께 담기 좋은 밀키트</h2>
+    <div class="grid-5">{% for p in suggest %}{% include 'cook/_product_card.html' %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

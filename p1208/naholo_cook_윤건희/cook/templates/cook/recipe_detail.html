@@ -1,0 +1,71 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}{{ r.name }} 만드는 법 | 나홀로쿡{% endblock %}
+{% comment %}
+  레시피 상세 (/recipes/3/)
+  1인분 · 2인분 버튼 : main.js 의 '인분 조절' 이 data-base(1인분 양) × 인분 으로 숫자를 바꿈
+{% endcomment %}
+{% block content %}
+<div class="wrap page">
+  <p class="crumb"><a href="{% url 'cook:recipe_list' %}">레시피</a> &gt; <a href="{% url 'cook:recipe_list' %}?cat={{ r.category }}">{{ r.category }}</a></p>
+  <div class="d-top">
+    <div class="d-img thumb">{% include 'cook/_thumb.html' with obj=r %}</div>
+    <div class="d-info">
+      <h1>{{ r.name }}</h1>
+      <p class="d-sum">{{ r.summary }}</p>
+      <table class="d-spec">
+        <tr><th>조리 시간</th><td>{{ r.minutes }}분</td></tr>
+        <tr><th>칼로리</th><td>{{ r.kcal }}kcal (1인분)</td></tr>
+        <tr><th>난이도</th><td>{{ r.level }}</td></tr>
+        <tr><th>조회</th><td>{{ r.views|intcomma }}</td></tr>
+      </table>
+      {% if mealkit %}
+      <div class="kit">
+        <div><p class="kit-name">{{ mealkit.name }}</p><p class="kit-unit">{{ mealkit.unit }} · {{ mealkit.price|intcomma }}원</p></div>
+        <form method="post" action="{% url 'cook:cart_add' %}">{% csrf_token %}
+          <input type="hidden" name="product" value="{{ mealkit.pk }}"><input type="hidden" name="next" value="{{ request.path }}">
+          <button class="btn btn-main btn-sm">밀키트 담기</button></form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="d-body">
+    <section class="d-ing">
+      <div class="d-h"><h2>재료</h2><div class="serv" id="serv"><button class="on" data-n="1">1인분</button><button data-n="2">2인분</button></div></div>
+      <h3>주재료</h3>
+      <ul class="ing">
+        {% for i in items %}
+        <li><span>{{ i.name }}</span><b>{% if i.amount %}<em class="amt" data-base="{{ i.amount }}">{{ i.amount|floatformat:"-1" }}</em>{{ i.unit }}{% else %}적당량{% endif %}</b>
+          {% if i.product %}<form method="post" action="{% url 'cook:cart_add' %}">{% csrf_token %}
+            <input type="hidden" name="product" value="{{ i.product.pk }}"><input type="hidden" name="next" value="{{ request.path }}">
+            <button class="ing-buy" title="{{ i.product.name }} {{ i.product.price|intcomma }}원">구매</button></form>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if r.seasoning_items %}
+      <h3>양념</h3>
+      <ul class="ing">{% for i in r.seasoning_items %}<li><span>{{ i.name }}</span><b>{% if i.amount %}<em class="amt" data-base="{{ i.amount }}">{{ i.amount|floatformat:"-1" }}</em>{{ i.unit }}{% else %}적당량{% endif %}</b></li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+
+    <section class="d-step">
+      <h2>만드는 법</h2>
+      <ol>{% for s in r.step_list %}<li>{{ s }}</li>{% endfor %}</ol>
+      <a class="btn btn-line btn-sm" href="{% url 'cook:reviews' %}?write=r{{ r.pk }}#write">후기 쓰기</a>
+    </section>
+  </div>
+
+  {% if reviews %}
+  <section class="sec-sm">
+    <h2 class="h2">이 요리 후기</h2>
+    <ul class="rv-list">{% for rv in reviews %}<li><div class="rv-head"><span class="star">{{ rv.stars }}</span><b>{{ rv.nickname }}</b><time>{{ rv.created|date:"Y.m.d" }}</time></div><p class="rv-text">{{ rv.content }}</p></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <section class="sec-sm">
+    <h2 class="h2">비슷한 요리</h2>
+    <div class="grid-4">{% for r in related %}{% include 'cook/_recipe_card.html' %}{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

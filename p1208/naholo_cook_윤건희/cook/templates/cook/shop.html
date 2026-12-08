@@ -1,0 +1,17 @@
+{% extends 'cook/base.html' %}
+{% block title %}{{ title }} | 나홀로쿡{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="page-desc">{% if kind == 'ingredient' %}1~2인 가구가 남기지 않고 쓸 수 있는 양으로 나눠 담았습니다.{% else %}레시피와 같은 구성의 밀키트입니다. 손질된 재료와 양념이 함께 들어 있습니다.{% endif %}</p>
+  <div class="list-bar">
+    <span class="total">총 {{ products|length }}개</span>
+    <div class="sort">
+      <a href="?sort=best" class="{% if sort == 'best' %}on{% endif %}">판매량순</a>
+      <a href="?sort=low" class="{% if sort == 'low' %}on{% endif %}">낮은 가격순</a>
+      <a href="?sort=high" class="{% if sort == 'high' %}on{% endif %}">높은 가격순</a>
+    </div>
+  </div>
+  <div class="grid-5">{% for p in products %}{% include 'cook/_product_card.html' %}{% endfor %}</div>
+</div>
+{% endblock %}

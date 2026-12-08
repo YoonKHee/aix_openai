@@ -1,0 +1,117 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% comment %}
+  메인페이지 (/) — 섹션 순서
+   ① 메인 배너 + 냉장고 사진 업로드   (요리추천)
+   ② 가진 재료로 찾기 (검색 + 자주 찾는 재료)
+   ③ 많이 보는 레시피 / 10분 요리      (요리추천)
+   ④ 1~2인분 식재료                    (식재료 구매)
+   ⑤ 밀키트                            (밀키트 구매)
+   ⑥ 1인 가구 · 신혼부부 기획전        (추가 제안)
+   ⑦ 고객 후기                         (사용후기)
+  섹션을 빼거나 옮기려면 <section> ~ </section> 통째로
+{% endcomment %}
+{% block content %}
+
+<!-- ① 메인 배너 -->
+<section class="main-banner">
+  <div class="wrap mb-in">
+    <div class="mb-txt">
+      <p class="mb-sub">냉장고 재료로 찾는 오늘 저녁</p>
+      <h1>남은 재료, 사진 한 장 올리면<br>만들 수 있는 요리를 골라 드려요</h1>
+      <p class="mb-desc">냉장고 안을 찍어 올리면 들어 있는 식재료를 알아보고 두 가지 요리를 추천합니다.<br>모자란 재료는 장바구니에 담아 다음 날 아침에 받아 보세요.</p>
+    </div>
+    <form class="mb-upload" action="{% url 'cook:recommend' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <p class="mb-up-title">냉장고 사진으로 추천받기</p>
+      <label class="drop" id="drop">
+        <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" id="photoInput" hidden>
+        <span class="drop-empty">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          사진 선택 또는 끌어다 놓기<small>JPG, PNG · 10MB 이하</small>
+        </span>
+        <img class="drop-preview" id="preview" alt="">
+      </label>
+      <button class="btn btn-main btn-block" id="uploadBtn" disabled>재료 분석하기</button>
+    </form>
+  </div>
+</section>
+
+<!-- ② 가진 재료로 찾기 -->
+<section class="find-bar">
+  <div class="wrap fb-in">
+    <form action="{% url 'cook:recommend' %}" method="get" class="fb-form">
+      <label for="haveQ">가진 재료로 찾기</label>
+      <input id="haveQ" name="have" placeholder="예) 양파, 계란, 두부" autocomplete="off">
+      <button class="btn btn-dark">찾기</button>
+    </form>
+    <p class="fb-tags">자주 찾는 재료
+      {% for w in word_samples %}<a href="{% url 'cook:recommend' %}?have={{ w }}">{{ w }}</a>{% endfor %}
+    </p>
+  </div>
+</section>
+
+<!-- ③ 레시피 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>지금 많이 보는 레시피</h2><a href="{% url 'cook:recipe_list' %}">전체 {{ recipe_count }}개 보기</a></div>
+    <div class="grid-4">{% for r in today %}{% include 'cook/_recipe_card.html' %}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec pt0">
+  <div class="wrap">
+    <div class="sec-title"><h2>10분이면 되는 요리</h2><a href="{% url 'cook:recipe_list' %}?sort=fast">더보기</a></div>
+    <div class="grid-4">{% for r in quick %}{% include 'cook/_recipe_card.html' %}{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ④ 식재료 -->
+<section class="sec bg-gray">
+  <div class="wrap">
+    <div class="sec-title"><h2>1~2인분 식재료</h2><a href="{% url 'cook:shop' %}">더보기</a></div>
+    <p class="sec-desc">혼자 써도 남지 않는 양으로 나눠 담았습니다.</p>
+    <div class="grid-6">{% for p in ingredients %}{% include 'cook/_product_card.html' %}{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ⑤ 밀키트 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>밀키트</h2><a href="{% url 'cook:mealkit' %}">더보기</a></div>
+    <p class="sec-desc">손질된 재료와 양념이 함께 들어 있어 순서대로 끓이거나 볶으면 됩니다.</p>
+    <div class="grid-4">{% for p in mealkits %}{% include 'cook/_product_card.html' %}{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ⑥ 기획전 (추가 제안) -->
+<section class="sec pt0">
+  <div class="wrap promo">
+    <a href="{% url 'cook:recipe_list' %}?sort=fast" class="promo-box p1">
+      <span>혼자 사는 직장인</span><strong>퇴근 후 15분,<br>1인분 저녁</strong><em>레시피 보기</em>
+    </a>
+    <a href="{% url 'cook:mealkit' %}" class="promo-box p2">
+      <span>신혼부부</span><strong>둘이 먹기 좋은<br>2인분 밀키트</strong><em>밀키트 보기</em>
+    </a>
+    <a href="{% url 'cook:recipe_list' %}?sort=light" class="promo-box p3">
+      <span>가볍게 먹고 싶은 날</span><strong>칼로리<br>낮은 순 레시피</strong><em>레시피 보기</em>
+    </a>
+  </div>
+</section>
+
+<!-- ⑦ 후기 -->
+<section class="sec bg-gray">
+  <div class="wrap">
+    <div class="sec-title"><h2>고객 후기 <small>평점 {{ review_avg|floatformat:1 }} · {{ review_count }}건</small></h2><a href="{% url 'cook:reviews' %}">더보기</a></div>
+    <ul class="rv-list">
+      {% for rv in reviews %}
+      <li>
+        <div class="rv-head"><span class="star">{{ rv.stars }}</span><b>{{ rv.nickname }}</b>{% if rv.household %}<span class="rv-hh">{{ rv.household }}</span>{% endif %}<time>{{ rv.created|date:"Y.m.d" }}</time></div>
+        {% if rv.target %}<p class="rv-item">{{ rv.target.name }}</p>{% endif %}
+        <p class="rv-text">{{ rv.content }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

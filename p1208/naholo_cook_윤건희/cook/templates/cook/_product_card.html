@@ -1,0 +1,17 @@
+{% load humanize %}
+{# 상품 카드 : {% include 'cook/_product_card.html' %} (변수 이름 p) #}
+<div class="p-item">
+  <div class="thumb sq">
+    {% include 'cook/_thumb.html' with obj=p %}
+    <form method="post" action="{% url 'cook:cart_add' %}" class="p-cart">
+      {% csrf_token %}
+      <input type="hidden" name="product" value="{{ p.pk }}">
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button aria-label="장바구니 담기">담기</button>
+    </form>
+  </div>
+  <p class="p-name">{% if p.badge %}<span class="p-flag">{{ p.badge }}</span>{% endif %}{{ p.name }}</p>
+  <p class="p-unit">{{ p.unit }}</p>
+  <p class="p-price">{{ p.price|intcomma }}<small>원</small></p>
+  {% if p.recipe %}<a class="p-link" href="{% url 'cook:recipe_detail' p.recipe.pk %}">레시피 보기</a>{% endif %}
+</div>

@@ -1,0 +1,29 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}주문서 | 나홀로쿡{% endblock %}
+{% comment %} 실제 결제는 하지 않는 시연용 화면 (주문 정보만 DB 에 저장) {% endcomment %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">주문서</h1>
+  <div class="cart-layout">
+    <form class="box form" method="post" id="orderForm">
+      {% csrf_token %}
+      <p class="box-title">배송 정보</p>
+      <label>받는 분<input class="inp" name="name" required></label>
+      <label>휴대폰<input class="inp" name="phone" placeholder="010-0000-0000" required></label>
+      <label>주소<input class="inp" name="address" required></label>
+      <label>요청 사항<input class="inp" name="request" placeholder="예) 문 앞에 놓아 주세요"></label>
+      <p class="box-title mt">결제 수단</p>
+      <div class="pay"><label><input type="radio" name="pay" checked> 신용카드</label><label><input type="radio" name="pay"> 간편결제</label><label><input type="radio" name="pay"> 무통장입금</label></div>
+      <p class="hint">시연용 사이트로 실제 결제는 진행되지 않습니다.</p>
+    </form>
+    <aside class="box sum">
+      <p class="box-title">주문 상품</p>
+      {% for i in items %}<div class="sum-row sm"><span>{{ i.p.name }} {{ i.qty }}개</span><b>{{ i.subtotal|intcomma }}원</b></div>{% endfor %}
+      <div class="sum-row"><span>배송비</span><b>{{ fee|intcomma }}원</b></div>
+      <div class="sum-row total"><span>최종 결제 금액</span><b>{{ pay|intcomma }}원</b></div>
+      <button class="btn btn-main btn-block" form="orderForm">결제하기</button>
+    </aside>
+  </div>
+</div>
+{% endblock %}

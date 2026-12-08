@@ -1,0 +1,23 @@
+{% extends 'cook/base.html' %}
+{% block title %}레시피 | 나홀로쿡{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">{% if q %}'{{ q }}' 검색 결과{% else %}레시피{% endif %}</h1>
+  <div class="list-bar">
+    <div class="cate">
+      <a href="?q={{ q }}&sort={{ sort }}" class="{% if not cat %}on{% endif %}">전체</a>
+      {% for c in cats %}<a href="?q={{ q }}&cat={{ c }}&sort={{ sort }}" class="{% if cat == c %}on{% endif %}">{{ c }}</a>{% endfor %}
+    </div>
+    <div class="sort">
+      <span>총 {{ recipes|length }}개</span>
+      <a href="?q={{ q }}&cat={{ cat }}&sort=popular" class="{% if sort == 'popular' %}on{% endif %}">조회순</a>
+      <a href="?q={{ q }}&cat={{ cat }}&sort=fast" class="{% if sort == 'fast' %}on{% endif %}">조리시간순</a>
+      <a href="?q={{ q }}&cat={{ cat }}&sort=light" class="{% if sort == 'light' %}on{% endif %}">칼로리순</a>
+    </div>
+  </div>
+  <div class="grid-4">
+    {% for r in recipes %}{% include 'cook/_recipe_card.html' %}
+    {% empty %}<p class="empty">검색 결과가 없습니다. 다른 이름이나 재료로 검색해 보세요.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

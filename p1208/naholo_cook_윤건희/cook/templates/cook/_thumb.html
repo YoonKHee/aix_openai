@@ -1,0 +1,2 @@
+{# 썸네일 : 사진이 있으면 사진(models.py 의 photo_url), 없으면 이름만 적힌 기본 이미지 #}
+{% if obj.photo_url %}<img src="{{ obj.photo_url }}" alt="{{ obj.name }}" loading="lazy">{% else %}<span class="ph"><i>{{ obj.name }}</i></span>{% endif %}
