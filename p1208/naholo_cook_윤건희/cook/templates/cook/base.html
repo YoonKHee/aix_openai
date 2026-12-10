@@ -1,0 +1,75 @@
+{% load static %}
+{% comment %}
+  base.html : 모든 페이지가 같이 쓰는 틀 (상단 띠 · 헤더 · 카테고리 메뉴 · 푸터)
+  각 페이지는 {% extends 'cook/base.html' %} 후 {% block content %} 안만 채워요
+  ★ 메뉴 : 아래 <nav class="cat-nav"> 의 <a> 한 줄씩
+{% endcomment %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}나홀로쿡{% endblock %}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span>오후 8시까지 주문하면 다음 날 아침 도착 · 3만 원 이상 무료배송</span>
+    <div><a href="{% url 'cook:about' %}">서비스 소개</a><a href="/admin/">관리자</a></div>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a href="{% url 'cook:home' %}" class="logo">나홀로<b>쿡</b></a>
+    <form class="hd-search" action="{% url 'cook:recipe_list' %}" method="get">
+      <input name="q" value="{{ request.GET.q|default:'' }}" placeholder="요리 이름이나 재료를 검색하세요">
+      <button aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <a href="{% url 'cook:cart' %}" class="hd-cart" aria-label="장바구니">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+      {% if cart_count %}<b>{{ cart_count }}</b>{% endif %}
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴">메뉴</button>
+  </div>
+  <nav class="cat-nav" id="gnb">
+    <div class="wrap cat-in">
+      <a href="{% url 'cook:recommend' %}" class="{% if request.path == '/recommend/' %}on{% endif %}">냉장고 재료로 찾기</a>
+      {% comment %} <a href="{% url 'cook:mylist' %}" class="{% if request.path == '/mylist/' %}on{% endif %}">마이리스트</a> {% endcomment %}
+      <a href="{% url 'cook:recipe_list' %}" class="{% if '/recipes/' in request.path %}on{% endif %}">레시피</a>
+      <a href="{% url 'cook:shop' %}" class="{% if request.path == '/shop/' %}on{% endif %}">식재료</a>
+      <a href="{% url 'cook:mealkit' %}" class="{% if request.path == '/mealkit/' %}on{% endif %}">밀키트</a>
+      <a href="{% url 'cook:reviews' %}" class="{% if request.path == '/reviews/' %}on{% endif %}">후기</a>
+      <a href="{% url 'cook:recipe_list' %}?sort=fast" class="sub">10분 요리</a>
+    </div>
+  </nav>
+</header>
+
+{% if messages %}
+<div class="wrap">{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}</div>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <p class="ft-logo">나홀로쿡</p>
+        <p>1인 가구 · 신혼부부를 위한 요리 추천과 식재료 배송</p>
+      </div>
+      <ul>
+        <li><a href="{% url 'cook:about' %}">서비스 소개</a></li>
+        <li><a href="{% url 'cook:reviews' %}">고객 후기</a></li>
+        <li><a href="/admin/">관리자</a></li>
+      </ul>
+    </div>
+    <p class="ft-info">AI 융복합 인재양성과정 팀 프로젝트 (시연용 사이트이며 실제 주문 · 결제는 이루어지지 않습니다)<br>
+      레시피 기준 데이터 : 식품의약품안전처 조리식품 레시피 DB, 농림수산식품교육문화정보원 레시피 정보</p>
+  </div>
+</footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

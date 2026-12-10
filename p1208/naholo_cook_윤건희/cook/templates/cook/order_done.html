@@ -1,0 +1,19 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}주문 완료 | 나홀로쿡{% endblock %}
+{% block content %}
+<div class="wrap page done">
+  <h1 class="page-title">주문이 접수되었습니다</h1>
+  <p class="page-desc">{{ o.name }}님, 내일 오전 7시 전까지 문 앞으로 배송됩니다.</p>
+  <div class="box">
+    <div class="sum-row"><span>주문번호</span><b>{{ o.created|date:"Ymd" }}-{{ o.pk|stringformat:"04d" }}</b></div>
+    <div class="sum-row"><span>배송지</span><b>{{ o.address }}</b></div>
+    {% for it in o.items.all %}<div class="sum-row sm"><span>{{ it.name }} {{ it.qty }}개</span><b>{{ it.subtotal|intcomma }}원</b></div>{% endfor %}
+    <div class="sum-row total"><span>결제 금액</span><b>{{ o.total|intcomma }}원</b></div>
+  </div>
+  <div class="done-btns">
+    <a class="btn btn-line" href="{% url 'cook:home' %}">홈으로</a>
+    <a class="btn btn-main" href="{% url 'cook:reviews' %}#write">후기 작성</a>
+  </div>
+</div>
+{% endblock %}

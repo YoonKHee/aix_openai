@@ -1,0 +1,98 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}냉장고 리스트 | 나홀로쿡{% endblock %}
+{% comment %}
+  요리추천 페이지 (/recommend/)
+   왼쪽 : 사진 업로드 (POST) / 재료 직접 입력 (GET ?have=양파,당근)
+   오른쪽 : 인식된 재료 (눌러서 빼기 · 추가) → 추천 요리 2가지 → 부족 재료 담기 · 밀키트
+   추천 계산 : views.py 의 recommend_recipes
+{% endcomment %}
+{% block content %}
+
+  
+
+
+  <div class="wrap page">
+    <h1 class="page-title">마이리스트</h1>
+    <p class="page-desc">저장된 냉장고 재료 찾기 목록입니다</p>
+
+    <main>
+      <div class="container mylist">
+
+        <!-- SEARCH -->
+        <form class="search" method="get">
+          <select name="field">
+            <option value="menu" {% if field == 'menu' %}selected{% endif %}>제목</option>
+            <option value="ing" {% if field == 'ing' %}selected{% endif %}>내용</option>
+            <option value="all" {% if field == 'all' %}selected{% endif %}>전체</option>
+          </select>
+          <input type="text" name="q" value="{{ q }}" placeholder="메뉴나 재료로 검색하세요.">
+          <button class="btn btn-dark">검색</button>
+        </form>
+
+        <!-- LIST -->
+        <div class="news-list">
+          {% for item in page %}
+          <div class="news-item">
+
+            <div class="number">{{ item.no }}</div>
+
+            <div class="thumb">
+              {% if item.photo %}
+                <img src="{{ item.photo.image.url }}" alt="올린 냉장고 사진">
+              {% else %}
+                <span>사진 없음</span>
+              {% endif %}
+            </div>
+
+            <div class="news-content">
+              <h3>
+                {% for r in item.recipes.all %}
+                  <a href="{% url 'cook:recipe_detail' r.pk %}">{{ r.name }}</a>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+              </h3>
+              <p>찾은 재료: {{ item.ingredients }}</p>
+              <span class="date">{{ item.created_at|date:"Y.m.d H:i" }}</span>
+            </div>
+
+            <div class="category">
+              <span class="kind {% if item.photo %}photo{% endif %}">{% if item.photo %}사진 분석{% else %}직접 입력{% endif %}</span>
+              <form method="post" action="{% url 'cook:mylist_delete' item.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="del" onclick="return confirm('이 기록을 지울까요?')">삭제</button>
+              </form>
+            </div>
+
+          </div>
+          {% empty %}
+            <p class="empty">{% if q %}(으)로 찾은 기록이 없어요.{% else %}저장한 기록이 없어요. 냉장고 재료로 추천받은 뒤 저장해 보세요.{% endif %}</p>
+          {% endfor %}
+        </div>
+
+        <!-- NEW -->
+        <div class="write-area">
+          <a href="{% url 'cook:recommend' %}" class="write-btn">새로 찾기</a>
+        </div>
+
+        <!-- PAGINATION -->
+        {% if page.paginator.num_pages > 1 %}
+        <div class="pagination">
+          {% if page.has_previous %}
+            <a href="?page=1&field={{ field }}&q={{ q|urlencode }}">«</a>
+            <a href="?page={{ page.previous_page_number }}&field={{ field }}&q={{ q|urlencode }}">‹</a>
+          {% endif %}
+          {% for n in page.paginator.page_range %}
+            <a href="?page={{ n }}&field={{ field }}&q={{ q|urlencode }}" {% if n == page.number %}class="active"{% endif %}>{{ n }}</a>
+          {% endfor %}
+          {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}&field={{ field }}&q={{ q|urlencode }}">›</a>
+            <a href="?page={{ page.paginator.num_pages }}&field={{ field }}&q={{ q|urlencode }}">»</a>
+          {% endif %}
+        </div>
+        {% endif %}
+
+      </div>
+    </main>
+
+  </div>
+{% endblock %}

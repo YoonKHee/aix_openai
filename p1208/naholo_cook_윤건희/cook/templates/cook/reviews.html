@@ -1,0 +1,50 @@
+{% extends 'cook/base.html' %}
+{% block title %}고객 후기 | 나홀로쿡{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">고객 후기</h1>
+  <p class="page-desc">평점 {{ avg|floatformat:1 }} / 5 · 전체 {{ reviews|length }}건</p>
+  <div class="rv-layout">
+    <div>
+      <div class="list-bar">
+        <div class="cate">
+          <a href="?" class="{% if not hh %}on{% endif %}">전체</a>
+          <a href="?hh=1인 가구" class="{% if hh == '1인 가구' %}on{% endif %}">1인 가구</a>
+          <a href="?hh=신혼부부" class="{% if hh == '신혼부부' %}on{% endif %}">신혼부부</a>
+        </div>
+      </div>
+      <ul class="rv-list">
+        {% for rv in reviews %}
+        <li>
+          <div class="rv-head"><span class="star">{{ rv.stars }}</span><b>{{ rv.nickname }}</b>{% if rv.household %}<span class="rv-hh">{{ rv.household }}</span>{% endif %}<time>{{ rv.created|date:"Y.m.d" }}</time></div>
+          {% if rv.recipe %}<a class="rv-item" href="{% url 'cook:recipe_detail' rv.recipe.pk %}">{{ rv.recipe.name }}</a>{% elif rv.product %}<p class="rv-item">{{ rv.product.name }}</p>{% endif %}
+          <p class="rv-text">{{ rv.content|linebreaksbr }}</p>
+        </li>
+        {% empty %}<li class="empty">아직 등록된 후기가 없습니다.</li>{% endfor %}
+      </ul>
+    </div>
+
+    <form class="box rv-form" method="post" id="write">
+      {% csrf_token %}
+      <p class="box-title">후기 작성</p>
+      <label>닉네임<input class="inp" name="nickname" maxlength="20" required></label>
+      <label>평점
+        <span class="star-pick" id="starPick">{% for n in "12345" %}<button type="button" data-v="{{ n }}" class="on">★</button>{% endfor %}</span>
+        <input type="hidden" name="rating" id="ratingInput" value="5">
+      </label>
+      <label>가구 유형
+        <select class="inp" name="household"><option value="">선택 안 함</option><option>1인 가구</option><option>신혼부부</option></select>
+      </label>
+      <label>후기 대상
+        <select class="inp" name="target" id="targetSel" data-pick="{{ request.GET.write }}">
+          <option value="">선택 안 함</option>
+          <optgroup label="레시피">{% for r in recipes %}<option value="r{{ r.pk }}">{{ r.name }}</option>{% endfor %}</optgroup>
+          <optgroup label="상품">{% for p in products %}<option value="p{{ p.pk }}">{{ p.name }}</option>{% endfor %}</optgroup>
+        </select>
+      </label>
+      <label>내용<textarea class="inp" name="content" rows="5" required placeholder="맛, 양, 만들기 쉬웠는지 등을 적어 주세요."></textarea></label>
+      <button class="btn btn-main btn-block">등록</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

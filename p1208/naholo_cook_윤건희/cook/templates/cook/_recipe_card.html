@@ -1,0 +1,6 @@
+{# 레시피 카드 : {% include 'cook/_recipe_card.html' %} (변수 이름 r) #}
+<a class="r-item" href="{% url 'cook:recipe_detail' r.pk %}">
+  <div class="thumb">{% include 'cook/_thumb.html' with obj=r %}</div>
+  <p class="r-name">{{ r.name }}</p>
+  <p class="r-meta">{{ r.minutes }}분 · {{ r.kcal }}kcal · {{ r.level }}</p>
+</a>
